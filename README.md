@@ -1,8 +1,6 @@
-<h1 align="center">gguk-wiki</h1>
-
-<p align="center"><b>회의에서 정한 것을 LLM이 위키로, 위키가 기획서로.</b></p>
-
-<p align="center">회의록을 넣으면 결정이 되고, 결정이 바뀌면 기획서가 따라온다.<br>기획자, 디자이너, 서버, Android, iOS가 같은 결정을 읽는다.</p>
+<p align="center">
+  <img src="assets/hero.png" width="1000" alt="gguk-wiki. 회의에서 정한 것을 LLM이 위키로, 위키가 기획서로. 코드 레포의 터미널에서 /gguk-wiki:ask로 묻고 위키 결정과 회의록을 출처로 단 답을 받는 장면과, 17차 회의 ingest PR 카드">
+</p>
 
 <div align="center">
 
@@ -12,13 +10,9 @@
 
 <p align="center"><a href="GUIDE.md"><b>시작하기 →</b></a></p>
 
-<p align="center">
-  <img src="assets/hero.png" width="1000" alt="코드 레포의 터미널에서 /gguk-wiki:ask로 묻고 위키 결정과 회의록을 출처로 단 답을 받는 장면과, 17차 회의 ingest PR 카드">
-</p>
-
 결정은 회의록, 노션, 채팅에 흩어지고, 기획서와 Figma와 각 플랫폼 코드는 서로 다른 시점의 결정을 따른다. "그거 지난번에 바뀌지 않았어?"를 확인하려면 회의록을 다시 뒤져야 한다.
 
-gguk-wiki는 원본을 넣으면 LLM이 결정 단위로 나눠 PR로 올리고, 질문하면 위키와 코드 레포를 함께 읽어 출처를 붙여 답하고, 바뀐 결정으로 공용 기획서를 갱신한다. 팀원은 각자 PC의 Claude Code, Codex, Pi에서 쓰고, 따로 운영하는 서버는 없다.
+gguk-wiki는 결정을 위키 한곳에 모아 기획서와 코드로 잇는다. 따로 운영하는 서버 없이 각자 PC의 도구에서 돈다.
 
 <p align="center">
   <img src="assets/flow.png" width="1000" alt="원본이 ingest로 위키가 되고, 위키가 proposal로 기획서, 디자인, 각 플랫폼 구현으로 이어지는 흐름. 계약 결정은 서버 API 명세를 거쳐 구현으로 가고, ask는 위키와 코드 레포를 함께 읽고, doctor는 점검 이슈를 연다">
@@ -32,19 +26,17 @@ gguk-wiki는 원본을 넣으면 LLM이 결정 단위로 나눠 PR로 올리고,
 /gguk-wiki:ingest https://www.notion.so/...17차-회의
 ```
 
-넣는 사람이 PR 전에 결정을 빠뜨리거나 지어내지 않았는지 확인하고 merge한다. 예: [17차 회의 ingest](https://github.com/team-gguk/gguk-wiki/pull/33)는 결정 3건(그중 1건은 옛 결정 대체), 미결 해소 2건과 추가 1건, 액션 아이템 6건이 되었다.
+넣는 사람이 PR 전에 결정을 빠뜨리거나 지어내지 않았는지 확인하고 merge한다. 예: [17차 회의 ingest](https://github.com/team-gguk/gguk-wiki/pull/33)
 
 ## 위키와 코드를 함께 묻는다
 
 정책과 의도는 위키에서, 실제 동작은 코드 레포의 default 브랜치에서 읽는다. 답에는 위키 결정, 원본, 코드 경로와 커밋을 출처로 붙이고, 위키와 코드가 다르면 불일치로 표시한다.
 
 ```text
-/gguk-wiki:ask 로그인 안 하고도 개인방을 쓸 수 있어?
+/gguk-wiki:ask <질문>
 ```
 
-> 쓸 수 있다. 로그인 화면에서 건너뛰면 비회원으로 개인방을 만들고 활동할 수 있고, 공동방 만들기 같은 기능은 로그인을 요구한다.
->
-> 출처: [`wiki/decisions/2026-12-01-로그인-없이-개인방-이용.md`](wiki/decisions/2026-12-01-로그인-없이-개인방-이용.md) (2026-12-01, 원본 [`raw/meetings/2026-12-01-17차-회의.md`](raw/meetings/2026-12-01-17차-회의.md))
+예시는 맨 위 이미지에 있다. 답에 붙은 [결정](wiki/decisions/2026-12-01-로그인-없이-개인방-이용.md)과 [원본 회의록](raw/meetings/2026-12-01-17차-회의.md)을 열어 볼 수 있다.
 
 ## 결정이 바뀌면 기획서가 따라온다
 
