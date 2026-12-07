@@ -1,6 +1,6 @@
 # Claude Code 플러그인
 
-팀원은 Claude Code 플러그인 `gguk-wiki` 하나로 위키 넣기, 위키 조회, 다른 레포 조회, 기획서 갱신, 위키 점검을 쓴다. 설치 방법은 [README.md 플러그인 설치](../README.md#플러그인-설치)에 있다. Codex·Pi는 [다른 LLM 도구](other-tools.md)를 따른다.
+팀원은 Claude Code 플러그인 `gguk-wiki` 하나로 위키 넣기, 위키 조회, 다른 레포 조회, 기획서 갱신, 위키 점검을 쓴다. 설치 방법은 [GUIDE.md Claude Code](../GUIDE.md#claude-code)에 있다. Codex·Pi는 [다른 LLM 도구](other-tools.md)를 따른다.
 
 ## 구성
 

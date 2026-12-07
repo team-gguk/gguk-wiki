@@ -3,7 +3,7 @@
 GGUK 위키에 정보를 넣고(ingest), 조회하고(ask), 위키로 기획서를 만들고 갱신하고(proposal), 위키를 점검할 때(doctor) 따르는 규칙이다.
 
 - 위키에 넣을 때는 [`procedures/ingest.md`](procedures/ingest.md), 조회할 때는 [`procedures/ask.md`](procedures/ask.md), 기획서를 만들거나 갱신할 때는 [`procedures/proposal.md`](procedures/proposal.md), 위키를 점검하거나 점검 판정을 기록할 때는 [`procedures/doctor.md`](procedures/doctor.md)를 먼저 읽고 따른다.
-- 문서 형식과 상태 값의 의미는 [`templates/`](templates/), 도메인 목록은 [`domains.yml`](domains.yml), 팀원 목록은 [`people.yml`](people.yml), 코드 레포 목록은 [`platform-repository.yml`](platform-repository.yml), 규칙을 정한 이유는 [`docs/`](docs/README.md)에 있다. 설치와 사용 안내는 [`README.md`](README.md)에 있다.
+- 문서 형식과 상태 값의 의미는 [`templates/`](templates/), 도메인 목록은 [`domains.yml`](domains.yml), 팀원 목록은 [`people.yml`](people.yml), 코드 레포 목록은 [`platform-repository.yml`](platform-repository.yml), 규칙을 정한 이유는 [`docs/`](docs/README.md)에 있다. 설치와 사용 안내는 [`GUIDE.md`](GUIDE.md), 자주 묻는 것은 [`FAQ.md`](FAQ.md)에 있다.
 - 위키 본문과 업로더·질문자에게 보이는 안내·진행 문구는 한국어로 쓴다. 코드 용어(심볼명, 경로)는 영어 원문을 유지한다.
 - 레포는 작업 공간 폴더 아래에 있다. 위치는 환경 변수 `GGUK_HOME`, 설정 스크립트가 기록한 `~/.config/gguk/home`, `~/gguk` 순으로 정한다. 규칙 문서의 `~/gguk`는 이 경로를 뜻한다. 스킬은 이 경로를 규칙 출력 맨 위에 표시한다.
 
@@ -52,7 +52,7 @@ platform-repository.yml # 플랫폼별 코드 레포 목록
 
 ## 문서 고치기
 
-규칙·설계·안내 문서(`AGENTS.md`, `procedures/`, `templates/`, `docs/`, `README.md`, 스킬)를 고칠 때 따른다. 위키 내용(`raw/`, `wiki/`, `proposal/`)은 위 스킬별 규칙을 따른다.
+규칙·설계·안내 문서(`AGENTS.md`, `procedures/`, `templates/`, `docs/`, `README.md`, `GUIDE.md`, `FAQ.md`, `CONTRIBUTING.md`, 스킬)를 고칠 때 따른다. 위키 내용(`raw/`, `wiki/`, `proposal/`)은 위 스킬별 규칙을 따른다.
 
 - 이미 적힌 내용은 새로 쓰지 않는다. 그 내용이 있는 곳을 고치고, 다른 곳에서는 링크로 가리킨다.
 - 스크립트와 워크플로의 주석에도 문서에 있는 내용을 옮기지 않는다. 따르는 문서 절을 가리키는 줄만 둔다.

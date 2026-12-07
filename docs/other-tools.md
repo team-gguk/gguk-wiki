@@ -1,6 +1,6 @@
 # 다른 LLM 도구 (Codex, Pi)
 
-Claude Code가 아닌 LLM 도구를 쓰는 팀원도 같은 위키를 쓴다. 팀 투표(2026-11-26, 11명, 복수 선택)에서 Claude Code 9명, Codex 5명, Pi 2명이 나와 Codex와 Pi를 지원한다. 사용법은 [README.md Codex와 Pi](../README.md#codex와-pi)에 있다.
+Claude Code가 아닌 LLM 도구를 쓰는 팀원도 같은 위키를 쓴다. 팀 투표(2026-11-26, 11명, 복수 선택)에서 Claude Code 9명, Codex 5명, Pi 2명이 나와 Codex와 Pi를 지원한다. 설치와 사용법은 GUIDE.md의 [Codex와 Pi](../GUIDE.md#codex와-pi), [사용법](../GUIDE.md#사용법)에 있다.
 
 ## 진입점
 

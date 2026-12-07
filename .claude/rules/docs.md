@@ -3,6 +3,9 @@ paths:
   - "AGENTS.md"
   - "CLAUDE.md"
   - "README.md"
+  - "GUIDE.md"
+  - "FAQ.md"
+  - "CONTRIBUTING.md"
   - "docs/**"
   - "procedures/**"
   - "templates/**"
@@ -25,7 +28,10 @@ paths:
 | 도메인·팀원·코드 레포 목록 | `domains.yml`, `people.yml`, `platform-repository.yml` |
 | 규칙을 정한 이유 | `docs/` (주제별 파일은 [문서 목록](../../docs/README.md#문서-목록)) |
 | 로드맵, 남은 일, 팀 확인 항목 | `docs/roadmap.md` |
-| 설치와 사용법 | `README.md` |
+| 설치와 사용법 | `GUIDE.md` |
+| 자주 묻는 것 | `FAQ.md` |
+| 기여 방법 | `CONTRIBUTING.md` |
+| 레포 소개와 구성 | `README.md` |
 | 스킬 정의(주입 파일, 허용 도구) | `plugin/skills/`, `agents/skills/` |
 
 ## 쓰기 전에
