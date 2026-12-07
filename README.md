@@ -1,4 +1,6 @@
-<h1 align="center">gguk-wiki</h1>
+<p align="center">
+  <img src="assets/hero.png" width="1000" alt="gguk-wiki. 회의에서 정한 것을 LLM이 위키로, 위키가 기획서로. 코드 레포의 터미널에서 /gguk-wiki:ask로 묻고 위키 결정과 회의록을 출처로 단 답을 받는 장면과, 17차 회의 ingest PR 카드">
+</p>
 
 <div align="center">
 
@@ -7,10 +9,6 @@
 </div>
 
 <p align="center"><a href="GUIDE.md"><b>시작하기 →</b></a></p>
-
-<p align="center">
-  <img src="assets/hero.png" width="1000" alt="gguk-wiki. 회의에서 정한 것을 LLM이 위키로, 위키가 기획서로. 코드 레포의 터미널에서 /gguk-wiki:ask로 묻고 위키 결정과 회의록을 출처로 단 답을 받는 장면과, 17차 회의 ingest PR 카드">
-</p>
 
 결정은 회의록, 노션, 채팅에 흩어지고, 기획서와 Figma와 각 플랫폼 코드는 서로 다른 시점의 결정을 따른다. "그거 지난번에 바뀌지 않았어?"를 확인하려면 회의록을 다시 뒤져야 한다.
 
