@@ -12,21 +12,17 @@
 
 <p align="center"><a href="GUIDE.md"><b>시작하기 →</b></a></p>
 
+<p align="center">
+  <img src="assets/hero.png" width="1000" alt="코드 레포의 터미널에서 /gguk-wiki:ask로 묻고 위키 결정과 회의록을 출처로 단 답을 받는 장면과, 17차 회의 ingest PR 카드">
+</p>
+
 결정은 회의록, 노션, 채팅에 흩어지고, 기획서와 Figma와 각 플랫폼 코드는 서로 다른 시점의 결정을 따른다. "그거 지난번에 바뀌지 않았어?"를 확인하려면 회의록을 다시 뒤져야 한다.
 
 gguk-wiki는 원본을 넣으면 LLM이 결정 단위로 나눠 PR로 올리고, 질문하면 위키와 코드 레포를 함께 읽어 출처를 붙여 답하고, 바뀐 결정으로 공용 기획서를 갱신한다. 팀원은 각자 PC의 Claude Code, Codex, Pi에서 쓰고, 따로 운영하는 서버는 없다.
 
-```mermaid
-flowchart LR
-  S[회의록 · 노션 · 채팅] -->|ingest| W[(위키<br>결정 · 미결 · 액션 아이템)]
-  W -->|proposal| P[기획서]
-  P --> F[디자인<br>Figma]
-  W -->|계약 결정| A[서버 API 명세]
-  F --> T[각 플랫폼 구현]
-  A --> T
-  W -.-|ask| C[코드 레포<br>server · android · ios]
-  W -.->|doctor| I[점검 이슈]
-```
+<p align="center">
+  <img src="assets/flow.png" width="1000" alt="원본이 ingest로 위키가 되고, 위키가 proposal로 기획서, 디자인, 각 플랫폼 구현으로 이어지는 흐름. 계약 결정은 서버 API 명세를 거쳐 구현으로 가고, ask는 위키와 코드 레포를 함께 읽고, doctor는 점검 이슈를 연다">
+</p>
 
 ## 회의록을 넣으면 결정이 된다
 
@@ -111,6 +107,7 @@ git clone https://github.com/team-gguk/gguk-wiki.git ~/gguk/gguk-wiki
 | [`plugin/`](plugin/) | Claude Code 플러그인(ingest, ask, proposal, doctor 스킬). 마켓플레이스 정의는 [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) |
 | [`agents/skills/`](agents/skills/) | Codex·Pi용 스킬(`gguk-ingest`, `gguk-ask`, `gguk-proposal`, `gguk-doctor`) |
 | [`docs/`](docs/README.md) | 설계 문서: 규칙을 정한 이유, 로드맵 |
+| [`assets/`](assets/) | README 이미지 |
 | [`.claude/rules/`](.claude/rules/) | 위키 레포에서 문서를 고칠 때 Claude Code가 읽는 규칙 |
 
 </details>
