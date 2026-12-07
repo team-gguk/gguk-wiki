@@ -41,7 +41,7 @@ GGUK 프로젝트의 기획, 의사결정, 회의록을 LLM이 관리하는 위�
     ├─ doctor 스킬   ──▶ 위키 점검 이슈 · 판정 기록 gh pr create ──▶ [GitHub] gguk-wiki
     └─ ask 스킬      ──▶ ~/gguk/ 로컬 clone을 default 브랜치 기준으로 읽기
                            ├─ gguk-wiki/
-                           ├─ Team-MINO-Node/
+                           ├─ gguk-node/
                            ├─ gguk-android/
                            └─ Team-MINO-iOS/
 

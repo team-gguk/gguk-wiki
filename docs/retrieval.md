@@ -73,7 +73,7 @@ Android 개발자가 gguk-android에서 "서버에서 환불 기한 어떻게 �
 
 1. 위키에서 결정 `환불 기한`(결제 후 7일)을 찾는다.
 2. 용어집에 `환불`이 없으므로 영어 직역 `refund`를 검색어로 쓴다.
-3. Team-MINO-Node를 fetch하고 default 브랜치에서 `refund`를 grep해 `RefundPolicy` 구현을 읽는다.
+3. gguk-node를 fetch하고 default 브랜치에서 `refund`를 grep해 `RefundPolicy` 구현을 읽는다.
 4. 정책과 구현을 함께 답하고 출처를 붙인다. 둘이 다르면 불일치로 표시한다.
 
 "환불 기한은 어떻게 돼?"라고만 물으면 구현을 묻지 않았으므로 1번의 결정으로 답하고, 코드와 대조할 수 있다고 덧붙인다.
