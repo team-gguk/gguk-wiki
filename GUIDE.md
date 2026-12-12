@@ -18,7 +18,7 @@ git clone https://github.com/team-gguk/gguk-wiki.git ~/gguk/gguk-wiki
 ├── gguk-wiki/
 ├── gguk-node/
 ├── gguk-android/
-└── Team-MINO-iOS/
+└── gguk-iOS/
 ```
 
 - 다른 폴더에 두려면 두 명령의 `~/gguk`만 그 폴더로 바꿔 실행한다. 설정 스크립트가 위치를 기록하므로 따로 설정할 것은 없다.

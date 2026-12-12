@@ -43,7 +43,7 @@ GGUK 프로젝트의 기획, 의사결정, 회의록을 LLM이 관리하는 위�
                            ├─ gguk-wiki/
                            ├─ gguk-node/
                            ├─ gguk-android/
-                           └─ Team-MINO-iOS/
+                           └─ gguk-iOS/
 
 [Claude Code 루틴] 매주 월요일 doctor 점검 (관리자 구독) ──▶ 위키 점검 이슈 ──▶ [GitHub] gguk-wiki
 
