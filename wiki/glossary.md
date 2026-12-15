@@ -11,6 +11,8 @@
 | 꾹 Pick | | `ggukPick` | `GGUK_PICK` | `recommended` |
 | 대표 캐릭터 | | | `RoomCharacter` | `HomeMascotView` |
 | 등록자 | | `createdBy` | `Registrant` | `createdBy` |
+| 마이페이지 | | | `MyPageGraph` | `ProfileTabView` |
+| 마지막 로그인 수단 해제 제한 | | `LAST_IDENTITY` | | `lastIdentity` |
 | 목록 정렬 기준 | | `PinSortOption` | `MapMarkerSortOption` | `PinSort` |
 | 방 선택 시트 | | | `RoomPickerSheet` | `SavePostSheet` |
 | 3단 바텀시트 | | | `BottomSheetLevel` | `MHBottomSheetDetent` |
@@ -18,6 +20,7 @@
 | 원문 링크 | | `originalUrl` | `sourceUrl` | `sourceURL` |
 | 장소 | 핀 | `pins` | `Place` | `Pin` |
 | 장소분류 라벨 | | `LabelGroup` | `PlaceLabel` | `PinCategory` |
+| 저장 탭 | 방 리스트 탭 | | `RoomGraph` | `ArchiveTabView` |
 | 카드 열람 확인 | Consumed | | `SwipeForward` | `swipeForward` |
 | 카테고리 필터 | | `PinCategoryOption` | `PlaceCategoryFilter` | `PlaceCategoryFilter` |
 | 커스텀 핀 마커 | | | `RoomMapPin` | `MapMarker` |
