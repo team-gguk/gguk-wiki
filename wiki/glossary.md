@@ -10,12 +10,14 @@
 | 공동방 생성 유도 | Nudge | | `RoomNudgeSheet` | `RoomCreationPromptView` |
 | 꾹 Pick | | `ggukPick` | `GGUK_PICK` | `recommended` |
 | 대표 캐릭터 | | | `RoomCharacter` | `HomeMascotView` |
+| 둘러보기 | | `guest` | | `tapBrowse` |
 | 등록자 | | `createdBy` | `Registrant` | `createdBy` |
 | 마이페이지 | | | `MyPageGraph` | `ProfileTabView` |
 | 마지막 로그인 수단 해제 제한 | | `LAST_IDENTITY` | | `lastIdentity` |
 | 목록 정렬 기준 | | `PinSortOption` | `MapMarkerSortOption` | `PinSort` |
 | 방 선택 시트 | | | `RoomPickerSheet` | `SavePostSheet` |
 | 3단 바텀시트 | | | `BottomSheetLevel` | `MHBottomSheetDetent` |
+| 알림함 | | `notifications` | `NotificationGraph` | `NotificationTabView` |
 | 외부 공유 수신 | | | `ShareReceiverActivity` | `ShareViewController` |
 | 원문 링크 | | `originalUrl` | `sourceUrl` | `sourceURL` |
 | 장소 | 핀 | `pins` | `Place` | `Pin` |
