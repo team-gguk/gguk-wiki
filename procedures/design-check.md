@@ -58,9 +58,12 @@ Figma MCP를 쓸 수 없으면(도구가 없거나 인증 전) 대조하지 않�
 
 ## Figma 읽기
 
-- `get_metadata`로 구조와 노드 ID를 읽는다.
-- 문구, 수치, 상태 변형은 `get_design_context`로 읽는다. 코드를 만들지 않는다. 대조에 필요한 노드만 읽는다.
-- 노드 이름만으로 판단하기 어려우면 `get_screenshot`으로 본다.
+- 처음에 `create_session`을 한 번 부르고, 돌려받은 `sessionId`를 이후 호출에 모두 넣는다.
+- `get_metadata`로 구조, 노드 ID, 텍스트 레이어를 읽는다. 텍스트 레이어 이름이 화면 문구다.
+- 레이어 이름만으로 판단하기 어려우면 `get_screenshot`을 `enableBase64Response: true`로 불러 본다. 파일로 받지 않는다.
+- `get_design_context`는 쓰지 않는다. 코드를 만드는 도구라 대조에 필요 없고 호출 한도를 많이 쓴다.
+- 호출 한도가 있다([Figma MCP 호출 한도](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)). 대조에 필요한 노드만 읽는다.
+- 화면 옆의 디자인 주석(정책을 적은 텍스트)은 정책 일치의 증거로 쓴다. 화면·요소, 상태·예외는 화면 프레임으로만 판정한다.
 - 노드 링크는 `https://www.figma.com/design/<파일 키>/?node-id=<노드 ID>` 형식으로 만든다. 노드 ID의 `:`는 `-`로 바꾼다.
 
 ## 판정

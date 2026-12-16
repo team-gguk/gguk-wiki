@@ -63,7 +63,7 @@
 | `ingest` | 주입 스크립트, 노션 MCP의 `notion-search`, `notion-fetch` | 노션을 읽기만 한다 |
 | `proposal` | 주입 스크립트 | — |
 | `doctor` | 주입 스크립트, `ask`와 같은 읽기 `git` 명령, `gh api -X GET`, `gh issue view` | 점검 한 번에 결정과 원본을 많이 읽는다. 이슈를 읽기만 한다. `gh api`는 `-X GET`으로 시작할 때만 허용해 이슈를 여는 호출은 묻는다 |
-| `design-check` | 주입 스크립트, `ask`와 같은 읽기 `git` 명령, Figma MCP의 `get_metadata`, `get_design_context`, `get_screenshot` | 대조 한 번에 결정과 노드를 많이 읽는다. Figma 쓰기 도구는 허용하지 않는다 |
+| `design-check` | 주입 스크립트, `ask`와 같은 읽기 `git` 명령, Figma MCP의 `create_session`, `get_metadata`, `get_screenshot` | 대조 한 번에 결정과 노드를 많이 읽는다. Figma 쓰기 도구는 허용하지 않는다 |
 
 - 주입 스크립트는 허용하지 않으면 스킬 호출이 중단된다.
 - ingest, proposal, doctor의 브랜치 생성, 커밋, `gh pr create`와 doctor의 이슈 열기·닫기(`gh api`), `gh issue edit`는 허용하지 않는다. 실행한 사람이 매번 확인한다.

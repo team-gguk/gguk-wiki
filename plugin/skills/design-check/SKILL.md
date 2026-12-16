@@ -12,8 +12,8 @@ allowed-tools:
   - Bash(git -C * log *)
   - Bash(git -C * rev-parse *)
   - Bash(git -C * ls-tree *)
+  - mcp__plugin_figma_figma__create_session
   - mcp__plugin_figma_figma__get_metadata
-  - mcp__plugin_figma_figma__get_design_context
   - mcp__plugin_figma_figma__get_screenshot
 ---
 아래는 GGUK 위키 default 브랜치의 공통 규칙(`AGENTS.md`), 디자인 검증 규칙(`procedures/design-check.md`), 도메인 목록(`domains.yml`)이다. 이 규칙을 따라 Figma 시안을 위키와 대조한다.
