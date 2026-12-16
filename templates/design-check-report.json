@@ -1,0 +1,82 @@
+{
+  "title": "공동방",
+  "proposal_version": null,
+  "wiki_sha": "a1b2c3d",
+  "figma_file": "GGUK 앱 디자인",
+  "figma_url": "https://www.figma.com/design/FILEKEY/?node-id=6368-107000",
+  "read_at": "2026-12-16 14:30",
+  "sections": [
+    {
+      "title": "[001] 공동방 생성",
+      "figma_url": "https://www.figma.com/design/FILEKEY/?node-id=6368-107039",
+      "scope": "room",
+      "frame_count": 8,
+      "items": [
+        {
+          "title": "방 설명 글자 수 제한",
+          "category": "policy",
+          "verdict": "conflict",
+          "group": "방 설명 입력 정책",
+          "evidence": "wiki/decisions/2026-11-06-방-설명-입력-정책.md",
+          "line": 18,
+          "node_url": "https://www.figma.com/design/FILEKEY/?node-id=6368-107120",
+          "wiki_value": "30자",
+          "figma_value": "0/20"
+        },
+        {
+          "title": "방 색상 선택",
+          "category": "screen",
+          "verdict": "missing",
+          "group": "공동방 생성 입력 폼",
+          "evidence": "wiki/decisions/2026-11-06-공동방-생성-입력-폼.md",
+          "line": 16,
+          "searched": [{ "name": "방 만들기 입력", "url": "https://www.figma.com/design/FILEKEY/?node-id=6368-107100" }]
+        },
+        {
+          "title": "방 최대 인원",
+          "category": "policy",
+          "verdict": "tbd",
+          "group": "방 인원 상한",
+          "evidence": "wiki/open-questions/meetings/2026-11-20-15차-회의.md",
+          "line": 12
+        },
+        {
+          "title": "로그인 안내 시트",
+          "category": "screen",
+          "verdict": "out_of_scope"
+        }
+      ],
+      "extras": [
+        { "title": "방 만들기를 취소할 때 확인 모달", "node_url": "https://www.figma.com/design/FILEKEY/?node-id=6368-107260" }
+      ]
+    },
+    {
+      "title": "[002] 공동방 목록",
+      "figma_url": "https://www.figma.com/design/FILEKEY/?node-id=6368-108000",
+      "scope": "room",
+      "frame_count": 5,
+      "items": [
+        {
+          "title": "방장 표시 배지",
+          "category": "screen",
+          "verdict": "met",
+          "group": "방 목록 표시",
+          "evidence": "wiki/decisions/2026-11-06-방-목록-표시.md",
+          "line": 20,
+          "node_url": "https://www.figma.com/design/FILEKEY/?node-id=6368-108210",
+          "unsure": "같은 화면이 두 버전으로 있어 어느 쪽이 최신인지 모르겠어요."
+        },
+        {
+          "title": "방 나가기 뒤 이동할 화면",
+          "category": "flow",
+          "verdict": "unverifiable",
+          "group": "방 나가기",
+          "evidence": "wiki/decisions/2026-11-06-방-나가기.md",
+          "reason": "화살표나 주석이 없음",
+          "flow_start": { "name": "방 설정", "url": "https://www.figma.com/design/FILEKEY/?node-id=6368-108270" }
+        }
+      ],
+      "extras": []
+    }
+  ]
+}

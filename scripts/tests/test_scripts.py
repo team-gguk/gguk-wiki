@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import datetime as dt
+import importlib.util
+import json
 import re
 import shutil
 import subprocess
@@ -1174,6 +1176,105 @@ class ReportTest(RepoTestCase):
         self.assertEqual(report.card(body)["new"], 0)
         self.assertEqual(report.card(body)["remaining"], 4)
 
+
+def load_design_check_report():
+    spec = importlib.util.spec_from_file_location("design_check_report", REPO / "plugin/scripts/design-check-report.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class DesignCheckReportTest(unittest.TestCase):
+    """plugin/scripts/design-check-report.py. procedures/design-check.md의 「점수」와 「결과 보고」."""
+
+    URL = "https://github.com/team-gguk/gguk-wiki"
+
+    def setUp(self):
+        self.mod = load_design_check_report()
+        self.sample = json.loads((REPO / "templates/design-check-report.json").read_text(encoding="utf-8"))
+
+    def item(self, category, verdict, **extra):
+        base = {"title": "항목", "category": category, "verdict": verdict, "group": "결정", "evidence": "wiki/decisions/x.md"}
+        if verdict in ("met", "conflict"):
+            base["node_url"] = "https://www.figma.com/design/K/?node-id=1-1"
+        if verdict == "conflict":
+            base.update(wiki_value="30자", figma_value="0/20")
+        if verdict == "missing":
+            base["searched"] = [{"name": "화면", "url": "https://www.figma.com/design/K/?node-id=1-2"}]
+        return {**base, **extra}
+
+    def with_items(self, *sections):
+        return {**self.sample, "sections": [{"title": f"섹션 {n}", "scope": "room", "items": items} for n, items in enumerate(sections)]}
+
+    def test_sample_renders(self):
+        template = (REPO / "templates/design-check-report.html").read_text(encoding="utf-8")
+        view = self.mod.build_view(self.sample, self.URL)
+        html = self.mod.render(template, view)
+        self.assertNotIn(self.mod.PLACEHOLDER, html)
+        self.assertIn(f"{self.URL}/blob/a1b2c3d/", html)
+
+    def test_weighted_score_and_range(self):
+        items = (
+            [self.item("screen", "met")] * 8
+            + [self.item("screen", "met", unsure="두 버전"), self.item("screen", "missing")]
+            + [self.item("policy", "met")] * 4
+            + [self.item("policy", "conflict"), self.item("policy", "conflict", unsure="숨긴 레이어")]
+            + [self.item("state", "met")] * 2
+            + [self.item("state", "missing", unsure="컴포넌트"), self.item("state", "missing")]
+            + [self.item("flow", "met"), self.item("flow", "conflict")]
+        )
+        total, cats = self.mod.score(items)
+        self.assertEqual(total, {"total": "6.9", "range": ["6.6", "7.8"], "unsure": 3})
+        self.assertEqual([c["score"] for c in cats], ["9.0", "6.7", "5.0", "5.0"])
+
+    def test_empty_category_dropped(self):
+        total, cats = self.mod.score([self.item("screen", "met"), self.item("flow", "unverifiable", reason="주석 없음")])
+        self.assertEqual(total["total"], "10.0")
+        self.assertIsNone(total["range"])
+        self.assertIsNone(cats[3]["score"])
+
+    def test_no_judged_items(self):
+        total, _ = self.mod.score([self.item("policy", "tbd")])
+        self.assertIsNone(total["total"])
+
+    def test_required_fields(self):
+        for item, field in [
+            ({**self.item("screen", "met"), "node_url": ""}, "node_url"),
+            ({k: v for k, v in self.item("policy", "conflict").items() if k != "figma_value"}, "figma_value"),
+            ({k: v for k, v in self.item("state", "missing").items() if k != "searched"}, "searched"),
+            (self.item("flow", "unverifiable"), "reason"),
+        ]:
+            with self.assertRaisesRegex(self.mod.InputError, field):
+                self.mod.build_view(self.with_items([item]), self.URL)
+        with self.assertRaisesRegex(self.mod.InputError, "unsure"):
+            self.mod.build_view(self.with_items([self.item("policy", "tbd", unsure="?")]), self.URL)
+        with self.assertRaisesRegex(self.mod.InputError, "sections"):
+            self.mod.build_view({**self.sample, "sections": []}, self.URL)
+
+    def test_sections_in_one_report(self):
+        a = [self.item("screen", "met", title="a1"), self.item("screen", "missing", title="a2")]
+        b = [self.item("screen", "met", title="b1"), self.item("screen", "met", title="b2"), self.item("policy", "conflict", title="b3")]
+        view = self.mod.build_view(self.with_items(a, b), self.URL)
+        self.assertEqual([s["score"]["total"] for s in view["sections"]], ["5.0", "5.4"])
+        self.assertEqual(view["score"], self.mod.score(a + b)[0])
+        self.assertEqual([len(s["missing"]) for s in view["sections"]], [1, 0])
+        summary = self.mod.summary(view, Path("r.html"), None)
+        self.assertIn("전체 점수:", summary)
+        self.assertIn("- 섹션 1:", summary)
+
+    def test_duplicate_item_across_sections(self):
+        item = self.item("screen", "met", line=3)
+        with self.assertRaisesRegex(self.mod.InputError, "섹션 0.*섹션 1"):
+            self.mod.build_view(self.with_items([item], [{**item, "title": " 항목 "}]), self.URL)
+        self.assertEqual(self.mod.build_view(self.with_items([item], [{**item, "line": 4}]), self.URL)["shared_lines"], [])
+        view = self.mod.build_view(self.with_items([item], [{**item, "title": "다른 화면"}]), self.URL)
+        self.assertEqual(view["shared_lines"], ["wiki/decisions/x.md#L3: 섹션 0, 섹션 1"])
+        self.assertIn("여러 섹션에서 판정한 결정 줄", self.mod.summary(view, Path("r.html"), None))
+        self.mod.build_view(self.with_items([item, self.item("screen", "out_of_scope")], [self.item("screen", "out_of_scope")]), self.URL)
+
+    def test_script_escape(self):
+        view = self.mod.build_view({**self.sample, "title": "</script><b>"}, self.URL)
+        self.assertNotIn("</script><b>", self.mod.render("/*GGUK_DESIGN_CHECK_DATA*/", view))
 
 class RealRepoTest(unittest.TestCase):
     def test_repo_passes(self):

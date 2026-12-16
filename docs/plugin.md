@@ -26,7 +26,7 @@
 | `ingest` | `AGENTS.md`, `procedures/ingest.md`, `domains.yml`, `people.yml`, `platform-repository.yml`, `templates/` 4개(결정, 액션 아이템, 미결, 채팅 원본) |
 | `proposal` | `AGENTS.md`, `procedures/proposal.md`, `domains.yml`, `templates/` 3개(기획서, 대응표, 개정 기록) |
 | `doctor` | `AGENTS.md`, `procedures/doctor.md`, `domains.yml`, `people.yml`, `templates/diagnoses.yml` |
-| `design-check` | `AGENTS.md`, `procedures/design-check.md`, `domains.yml` |
+| `design-check` | `AGENTS.md`, `procedures/design-check.md`, `domains.yml`, `templates/design-check-report.json` |
 
 예: [`plugin/skills/ask/SKILL.md`](../plugin/skills/ask/SKILL.md)
 
@@ -44,7 +44,7 @@
 - ask와 ingest는 `platform-repository.yml`을 주입한다. 코드 조회와 용어집 반영에서 레포를 찾는다. 규칙에 레포 이름을 적지 않아 목록 없이는 레포를 찾지 못한다. proposal은 코드 레포를 읽지 않는다.
 - proposal은 `people.yml`을 주입하지 않는다. 기획서에 사람 이름을 쓰지 않는다.
 - doctor는 `people.yml`을 주입한다. 판정한 사람을 GitHub 아이디로 찾는다. 결정, 미결, 원본은 규칙대로 읽어 주입하지 않는다. 범위에 따라 읽는 양이 크게 다르다.
-- design-check는 `domains.yml`을 주입한다. Figma 프레임에서 도메인을 추정한다. 코드 레포를 읽지 않아 `platform-repository.yml`은 주입하지 않는다.
+- design-check는 `domains.yml`을 주입한다. Figma 프레임에서 도메인을 추정한다. 코드 레포를 읽지 않아 `platform-repository.yml`은 주입하지 않는다. 결과 데이터 형식(`templates/design-check-report.json`)도 주입한다. 결과 화면 틀(`templates/design-check-report.html`)은 결과 스크립트가 `origin/HEAD`에서 직접 읽어 주입하지 않는다.
 - 상황에 맞는 파일만 LLM이 골라 읽게 하지 않는다. 읽지 않고 넘어가면 규칙이 빠지고, STT 공유 URL 공개처럼 되돌릴 수 없는 실수가 생긴다.
 
 **규칙을 두지 않는 곳**
@@ -63,7 +63,7 @@
 | `ingest` | 주입 스크립트, 노션 MCP의 `notion-search`, `notion-fetch` | 노션을 읽기만 한다 |
 | `proposal` | 주입 스크립트 | — |
 | `doctor` | 주입 스크립트, `ask`와 같은 읽기 `git` 명령, `gh api -X GET`, `gh issue view` | 점검 한 번에 결정과 원본을 많이 읽는다. 이슈를 읽기만 한다. `gh api`는 `-X GET`으로 시작할 때만 허용해 이슈를 여는 호출은 묻는다 |
-| `design-check` | 주입 스크립트, `ask`와 같은 읽기 `git` 명령, 페이지 메타데이터에서 섹션과 텍스트를 뽑는 `jq -r`, `grep -E`, `sed -E`, Figma MCP의 `create_session`, `get_metadata`, `get_screenshot` | 대조 한 번에 결정과 노드를 많이 읽는다. Figma 쓰기 도구는 허용하지 않는다 |
+| `design-check` | 주입 스크립트, `ask`와 같은 읽기 `git` 명령, 페이지 메타데이터에서 섹션과 텍스트를 뽑는 `jq -r`, `grep -E`, `sed -E`, Figma MCP의 `create_session`, `get_metadata`, `get_screenshot`, 결과 스크립트(`design-check-report.py`) | 대조 한 번에 결정과 노드를 많이 읽는다. 결과 스크립트는 임시 폴더에만 쓴다. Figma 쓰기 도구는 허용하지 않는다 |
 
 - 주입 스크립트는 허용하지 않으면 스킬 호출이 중단된다.
 - ingest, proposal, doctor의 브랜치 생성, 커밋, `gh pr create`와 doctor의 이슈 열기·닫기(`gh api`), `gh issue edit`는 허용하지 않는다. 실행한 사람이 매번 확인한다.

@@ -83,7 +83,7 @@ claude plugin install figma@claude-plugins-official --scope user
 - 명령 없이 GGUK의 정책이나 다른 플랫폼 구현을 물어도 도구가 필요하면 스킬을 부른다. 부르지 않으면 위 명령으로 직접 부른다.
 - ingest는 PR을 만든다. PR이 merge되어야 위키에 반영되고, 그 전에는 조회에 나오지 않는다. ingest가 받는 입력(회의록 파일, 노션 URL, STT 요약, 채팅 등)은 [ingest 규칙](procedures/ingest.md#입력)에 있다.
 - 기획서는 [`proposal/project-proposal.md`](proposal/)다. 직접 고치지 않는다. 바꿀 내용은 ingest로 위키에 넣고 merge한 뒤 proposal로 갱신한다([기획서 규칙](procedures/proposal.md)). 버전마다 바뀐 내용은 [`proposal/revisions.md`](proposal/)에 남고, 지난 버전 전체는 `proposal-v1.2.0` 같은 [버전 태그](docs/ci.md#기획서-버전-태그)로 연다.
-- design-check는 Figma URL에서 대조할 도메인을 추정해 보여 주고, 확인받은 뒤 점수(10점 만점)와 잘 만든 부분, 누락, 상충, 위키에 없는 디자인을 알려 준다. 위키와 Figma는 고치지 않는다. 상충이나 위키에 없는 디자인은 디자인 리뷰에서 정해 ingest로 넣는다([디자인 검증 규칙](procedures/design-check.md)).
+- design-check는 Figma URL에서 대조할 도메인을 추정해 보여 주고, 확인받은 뒤 점수(10점 만점)와 잘 만든 부분, 누락, 상충, 위키에 없는 디자인을 HTML 결과 화면으로 브라우저에 띄운다. 터미널에는 점수와 건수, 결과 파일 경로만 나온다. 위키와 Figma는 고치지 않는다. 상충이나 위키에 없는 디자인은 디자인 리뷰에서 정해 ingest로 넣는다([디자인 검증 규칙](procedures/design-check.md)).
 - 위키 점검 이슈(`wiki-check` 라벨)는 매주 월요일 자동으로도 열린다. 고칠 내용은 ingest로 넣고, 문제가 아니거나 지금도 맞는 항목은 doctor로 판정을 기록한다([위키 점검 규칙](procedures/doctor.md)).
 
 설치나 사용 중 궁금한 점은 [자주 묻는 것](FAQ.md)에 있다.
