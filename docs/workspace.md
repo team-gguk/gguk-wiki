@@ -39,6 +39,8 @@
 | gh | ingest와 proposal이 PR을 만들고 형식 검사 결과를 볼 때 쓴다. 로그인(`gh auth login`)이 필요하다. 조회만 하면 필요 없다 |
 | 위키 레포 write 권한 | ingest와 proposal이 작업 브랜치를 push할 때 필요하다. `team-gguk` 조직 초대를 수락해야 한다. 조회만 하면 필요 없다 |
 | 노션 MCP (선택) | 노션 회의록을 MCP로 넣는 사람만. 추가 방법은 [FAQ.md 노션 회의록을 MCP로 넣으려면?](../FAQ.md#노션-회의록을-mcp로-넣으려면). 노션 워크스페이스 멤버여야 하고 게스트는 연결할 수 없다 |
+| Figma MCP (디자인 검증) | design-check를 쓰는 사람만. Claude Code 공식 Figma 플러그인으로 설치하고 인증한다([GUIDE.md 디자인 검증 준비](../GUIDE.md#디자인-검증-준비)). 대조할 Figma 파일을 볼 수 있는 계정이어야 한다 |
 
+- Figma MCP는 공식 Figma 플러그인(`figma@claude-plugins-official`)으로 설치한다. design-check의 허용 도구(`mcp__plugin_figma_figma__*`)가 이 이름을 쓴다. 다른 방법으로 추가하면 매번 허락을 묻는다.
 - 노션 MCP의 서버 이름은 `notion`으로 맞춘다. ingest 스킬의 허용 도구(`mcp__notion__notion-search`, `mcp__notion__notion-fetch`)가 이 이름을 쓴다. 이름이 다르면 매번 허락을 묻는다.
 - Windows에서 노션 내보내기 파일은 짧은 경로에 푼다. 경로가 길면 압축 해제가 실패한다.

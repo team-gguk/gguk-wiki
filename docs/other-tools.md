@@ -10,7 +10,7 @@ Claude Code가 아닌 LLM 도구를 쓰는 팀원도 같은 위키를 쓴다. �
 
 ## 공용 스킬
 
-[`agents/skills/`](../agents/skills/)의 `gguk-ask`, `gguk-ingest`, `gguk-proposal`, `gguk-doctor`는 Claude Code의 `ask`, `ingest`, `proposal`, `doctor`와 같은 파일을 읽는다 ([규칙 주입](plugin.md#규칙-주입)).
+[`agents/skills/`](../agents/skills/)의 `gguk-ask`, `gguk-ingest`, `gguk-proposal`, `gguk-doctor`, `gguk-design-check`는 Claude Code의 `ask`, `ingest`, `proposal`, `doctor`, `design-check`와 같은 파일을 읽는다 ([규칙 주입](plugin.md#규칙-주입)).
 
 - **`` !`명령` `` 주입은 Claude Code 전용이다.** 공용 스킬은 "가장 먼저 이 명령을 실행해 출력된 규칙을 따른다"는 지시와 명령을 적는다. 명령은 작업 공간을 정한 뒤 위키 clone의 `plugin/scripts/wiki-show.sh`를 불러, fetch와 오류 안내를 Claude Code와 같은 스크립트로 처리한다.
 - **스킬 폴더 기준 상대 경로로 스크립트를 부르지 않는다.** Windows에서는 링크 대신 복사본이 설치되어 상대 경로가 위키 clone을 가리키지 않는다.
@@ -40,6 +40,7 @@ Claude Code가 아닌 LLM 도구를 쓰는 팀원도 같은 위키를 쓴다. �
 | --- | --- |
 | Codex (`codex-cli 0.169.0`, macOS) | `$gguk-ask`가 잡히고 규칙을 읽는다. `$gguk-ingest`가 규칙을 읽는다. ingest의 PR 흐름은 확인하지 않았다 |
 | Pi | 확인하지 않았다 |
+| `gguk-design-check` | 두 도구 모두 확인하지 않았다. 각 도구에 Figma MCP를 연결해야 한다 |
 | Windows (Git Bash) | 복사본 설치를 확인하지 않았다 |
 
 남은 확인은 [로드맵](roadmap.md#남은-일)에 있다.

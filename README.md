@@ -54,6 +54,14 @@ gguk-wiki는 결정을 위키 한곳에 모아 기획서와 코드로 잇는다.
 /gguk-wiki:doctor
 ```
 
+## 디자인이 위키를 빠뜨리지 않았는지 본다
+
+Figma 시안을 Figma MCP로 읽어 위키의 기획 결정과 대조한다. 100점 만점 점수와 함께 잘 만든 부분, 빠진 부분, 위키와 다르게 만든 부분, 위키에 없는 디자인을 Figma 노드 링크와 결정 링크로 알려 준다. 위키와 Figma는 고치지 않는다.
+
+```text
+/gguk-wiki:design-check <Figma URL>
+```
+
 ## 어떻게 만들었나
 
 | 원칙 | 자세히 |
@@ -90,14 +98,14 @@ git clone https://github.com/team-gguk/gguk-wiki.git ~/gguk/gguk-wiki
 | [`wiki/`](wiki/) | 결정, 액션 아이템, 미결 사항, 용어집, 위키 점검 판정 기록. 도메인 페이지와 목차는 CI가 만든다 |
 | [`proposal/`](proposal/) | 위키에서 뽑은 공용 기획서, 근거 대응표, 개정 기록. proposal 스킬로만 고친다 |
 | [`AGENTS.md`](AGENTS.md) | LLM이 따르는 공통 규칙 |
-| [`procedures/`](procedures/) | 스킬별 규칙: [ingest](procedures/ingest.md), [ask](procedures/ask.md), [proposal](procedures/proposal.md), [doctor](procedures/doctor.md) |
+| [`procedures/`](procedures/) | 스킬별 규칙: [ingest](procedures/ingest.md), [ask](procedures/ask.md), [proposal](procedures/proposal.md), [doctor](procedures/doctor.md), [design-check](procedures/design-check.md) |
 | [`templates/`](templates/) | 문서 형식. [회의록 템플릿](templates/meeting.md)은 노션 템플릿으로 복사해 쓴다 |
 | [`domains.yml`](domains.yml) | 도메인 목록 |
 | [`people.yml`](people.yml) | 팀원 목록. 채팅 원본의 말한 사람(`author`)과 액션 아이템 담당자(`assignee`)를 이 이름으로 적는다. 목록에 없는 사람은 "알 수 없음" |
 | [`platform-repository.yml`](platform-repository.yml) | 플랫폼별 코드 레포 목록. 설정 스크립트가 이 목록으로 clone하고, 스킬이 이 목록으로 레포를 찾는다 |
 | [`scripts/`](scripts/) | 생성 파일 만들기, 형식 검사, 주간 위키 점검, 작업 공간 설정 스크립트 |
-| [`plugin/`](plugin/) | Claude Code 플러그인(ingest, ask, proposal, doctor 스킬). 마켓플레이스 정의는 [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) |
-| [`agents/skills/`](agents/skills/) | Codex·Pi용 스킬(`gguk-ingest`, `gguk-ask`, `gguk-proposal`, `gguk-doctor`) |
+| [`plugin/`](plugin/) | Claude Code 플러그인(ingest, ask, proposal, doctor, design-check 스킬). 마켓플레이스 정의는 [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) |
+| [`agents/skills/`](agents/skills/) | Codex·Pi용 스킬(`gguk-ingest`, `gguk-ask`, `gguk-proposal`, `gguk-doctor`, `gguk-design-check`) |
 | [`docs/`](docs/README.md) | 설계 문서: 규칙을 정한 이유, 로드맵 |
 | [`assets/`](assets/) | README 이미지 |
 | [`.claude/rules/`](.claude/rules/) | 위키 레포에서 문서를 고칠 때 Claude Code가 읽는 규칙 |
