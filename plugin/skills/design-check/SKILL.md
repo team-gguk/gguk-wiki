@@ -14,6 +14,7 @@ allowed-tools:
   - Bash(git -C * ls-tree *)
   - Bash(jq -r *)
   - Bash(grep -E *)
+  - Bash(sed -E *)
   - mcp__plugin_figma_figma__create_session
   - mcp__plugin_figma_figma__get_metadata
   - mcp__plugin_figma_figma__get_screenshot
