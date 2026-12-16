@@ -1,6 +1,6 @@
 ---
 name: gguk-design-check
-description: GGUK Figma 시안이 위키의 기획 결정과 기획서를 빠짐없이 담았는지 대조할 때 쓴다. Figma MCP로 시안을 읽어 100점 만점 점수와 잘 만든 부분, 누락, 상충, 위키에 없는 디자인을 알려 준다. 위키와 Figma를 고치지 않는다.
+description: GGUK Figma 시안이 위키의 기획 결정과 기획서를 빠짐없이 담았는지 대조할 때 쓴다. Figma MCP로 시안을 읽어 10점 만점 점수와 잘 만든 부분, 누락, 상충, 위키에 없는 디자인을 알려 준다. 위키와 Figma를 고치지 않는다.
 ---
 가장 먼저 아래 명령을 실행해 GGUK 위키 default 브랜치의 공통 규칙(`AGENTS.md`), 디자인 검증 규칙(`procedures/design-check.md`), 도메인 목록(`domains.yml`)을 읽는다. 다른 파일을 읽거나 작업하기 전에 실행하고, 출력된 규칙을 따라 Figma 시안을 위키와 대조한다.
 
