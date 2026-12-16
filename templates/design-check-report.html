@@ -1,0 +1,413 @@
+<!doctype html>
+<!-- 디자인 검증 결과 화면. procedures/design-check.md의 「결과 보고」를 따른다. plugin/scripts/design-check-report.py가 데이터를 채운다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 검증 결과</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b1f27; --muted: #5d6573; --line: #e1e4ea; --accent: #3b4fd8; --track: #e6e9ef;
+  --conflict: #c8372d; --conflict-bg: #fdeceb;
+  --missing: #b86e00;  --missing-bg: #fff3df;
+  --unsure: #2c6fb7;   --unsure-bg: #e8f1fb;
+  --extra: #7a4bc2;    --extra-bg: #f1ebfb;
+  --ok: #23824f;       --ok-bg: #e6f4ec;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151b; --surface: #1a1e26; --fg: #e7e9ee; --muted: #9aa2b1; --line: #2c323d; --accent: #8c9bff; --track: #2a303a;
+    --conflict: #ff8a80; --conflict-bg: #3a1d1c;
+    --missing: #f0b54d;  --missing-bg: #382a12;
+    --unsure: #7fb6f2;   --unsure-bg: #172a3f;
+    --extra: #c4a3f5;    --extra-bg: #2a2040;
+    --ok: #6fd39c;       --ok-bg: #15301f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1a1e26; --fg: #e7e9ee; --muted: #9aa2b1; --line: #2c323d; --accent: #8c9bff; --track: #2a303a;
+  --conflict: #ff8a80; --conflict-bg: #3a1d1c;
+  --missing: #f0b54d;  --missing-bg: #382a12;
+  --unsure: #7fb6f2;   --unsure-bg: #172a3f;
+  --extra: #c4a3f5;    --extra-bg: #2a2040;
+  --ok: #6fd39c;       --ok-bg: #15301f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; padding: 32px 16px 64px; }
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.3; }
+.mono { font-family: var(--font-mono); font-size: 0.86em; }
+.muted { color: var(--muted); }
+
+.theme-toggle { position: absolute; top: 0; right: 0; font: inherit; font-size: 13px; font-weight: 500; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--muted); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header { display: flex; position: relative; flex-direction: column; gap: 14px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+h1 { font-size: 28px; font-weight: 700; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+.score { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 28px; }
+.total-num { font-size: 56px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.total-num small { font-size: 20px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.total-none { font-size: 18px; font-weight: 600; }
+.range { position: relative; height: 10px; background: var(--track); border-radius: 5px; margin-top: 14px; }
+.range .band { position: absolute; top: 0; bottom: 0; background: var(--unsure-bg); border: 1px solid var(--unsure); border-radius: 5px; }
+.range .dot { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--fg); border: 2px solid var(--surface); }
+.range-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.range-text { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.range-text b { color: var(--unsure); font-weight: 600; }
+.cats { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.cat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; }
+.cat-name { font-weight: 500; font-size: 14px; }
+.cat-name span, .cat-val span { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
+.cat-val { font-variant-numeric: tabular-nums; font-size: 14px; text-align: right; }
+.cat-val b { font-size: 16px; }
+.bar { grid-column: 1 / -1; height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 0; padding: 0; list-style: none; }
+.toc a { display: inline-flex; gap: 6px; align-items: center; text-decoration: none; font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 999px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); }
+.toc a b { font-variant-numeric: tabular-nums; }
+.toc a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+
+section { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+.sec-head { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 3px solid var(--c); }
+.sec-head h2 { font-size: 19px; font-weight: 700; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.sec-head h2 .count { font-size: 14px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 14px; }
+.conflict { --c: var(--conflict); --cbg: var(--conflict-bg); }
+.missing  { --c: var(--missing);  --cbg: var(--missing-bg); }
+.unsure   { --c: var(--unsure);   --cbg: var(--unsure-bg); }
+.extra    { --c: var(--extra);    --cbg: var(--extra-bg); }
+.ok       { --c: var(--ok);       --cbg: var(--ok-bg); }
+.ref      { --c: var(--muted);    --cbg: var(--track); }
+.empty { margin: 0; font-size: 14px; color: var(--muted); }
+
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.item-title { font-weight: 600; }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: 2px; color: var(--c); background: var(--cbg); }
+.tag.plain { color: var(--muted); background: var(--track); }
+.tag.unsure-tag { color: var(--unsure); background: var(--unsure-bg); }
+.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.diff div { background: var(--bg); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+.diff dt { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.diff dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.diff .figma dd { color: var(--conflict); }
+.why { margin: 0; font-size: 14px; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+
+.groups { display: flex; flex-direction: column; gap: 8px; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.group-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.group-head h3 { font-size: 15px; font-weight: 600; }
+.group-head h3 a { color: var(--fg); }
+.group ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.group li { display: flex; justify-content: space-between; gap: 12px; }
+.group li span { flex: 1; min-width: 0; }
+.group li span::before { content: "✓"; color: var(--ok); font-weight: 700; margin-right: 6px; }
+
+.refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.refbox { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.refbox h3 { font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.refbox h3 span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.refbox ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.flow-hint { grid-column: 1 / -1; background: var(--unsure-bg); border-radius: 10px; padding: 12px 14px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.flow-hint b { color: var(--unsure); }
+
+.tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tab { width: 100%; text-align: left; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.tab:hover { border-color: var(--muted); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tab[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tab-title { font-weight: 600; font-size: 14px; }
+.tab-score { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tab-score small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.tab-counts { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); }
+.tab-counts b { font-variant-numeric: tabular-nums; }
+.tab-counts .c-conflict b { color: var(--conflict); }
+.tab-counts .c-missing b { color: var(--missing); }
+.panel { display: flex; flex-direction: column; gap: 40px; }
+.panel[hidden] { display: none; }
+.panel-head { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.panel-head h2 { font-size: 22px; font-weight: 700; }
+.panel-head p { margin: 0; font-size: 14px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; color: var(--muted); }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 640px) {
+  .score { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  .refs, .diff, .tabs { grid-template-columns: 1fr; }
+  h1 { font-size: 24px; }
+  .meta { grid-template-columns: 1fr; gap: 0; }
+  .meta dd { margin-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script id="report-data" type="application/json">/*GGUK_DESIGN_CHECK_DATA*/</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById("report-data").textContent);
+  var app = document.getElementById("app");
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "class") node.className = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.append(c); });
+    return node;
+  }
+  function link(text, href) {
+    return href ? el("a", { href: href, target: "_blank", rel: "noopener", text: text }) : document.createTextNode(text);
+  }
+  function tag(text, cls) { return el("span", { class: "tag " + (cls || ""), text: text }); }
+
+  document.title = "디자인 검증: " + D.title;
+
+  var SECTIONS = D.sections, multi = SECTIONS.length > 1;
+  function excludedCount(sec) { return sec.unverifiable.length + sec.tbd.length + sec.out_of_scope.length; }
+  function frames(sec) { return sec.frame_count ? "화면 " + sec.frame_count + "개" : ""; }
+
+  // 머리말
+  var scope = multi
+    ? "섹션 " + SECTIONS.length + "개" + (SECTIONS.every(function (s) { return s.frame_count; }) ? ", 화면 " + SECTIONS.reduce(function (n, s) { return n + s.frame_count; }, 0) + "개" : "")
+    : [SECTIONS[0].scope, frames(SECTIONS[0])].filter(Boolean).join(", ");
+  // 테마 전환. 고른 테마는 이 브라우저에만 남는다
+  var root = document.documentElement, KEY = "gguk-design-check-theme";
+  function theme() { return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  try { var saved = localStorage.getItem(KEY); if (saved === "light" || saved === "dark") root.dataset.theme = saved; } catch (e) {}
+  var toggle = el("button", { type: "button", class: "theme-toggle" });
+  function label() { toggle.textContent = theme() === "dark" ? "라이트로 보기" : "다크로 보기"; }
+  toggle.addEventListener("click", function () {
+    root.dataset.theme = theme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {}
+    label();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
+  label();
+
+  app.append(el("header", {}, [
+    toggle,
+    el("span", { class: "eyebrow", text: "디자인 검증" }),
+    el("h1", { text: D.title }),
+    el("dl", { class: "meta" }, [
+      el("dt", { text: "비교한 위키" }),
+      el("dd", {}, [document.createTextNode(D.basis + ", 위키 "), el("span", { class: "mono", text: D.wiki_sha }), document.createTextNode(" 시점")]),
+      el("dt", { text: "비교한 시안" }),
+      el("dd", {}, [document.createTextNode(D.figma_file + " · "), link("Figma에서 열기", D.figma_url), document.createTextNode(" · " + D.read_at + "에 읽음")]),
+      el("dt", { text: "비교한 화면" }),
+      el("dd", { text: scope })
+    ])
+  ]));
+
+  // 점수
+  function scoreCard(S, categories, label) {
+    var left;
+    if (S.total === null) {
+      left = el("div", {}, [el("p", { class: "total-none", text: "점수를 내지 않았어요" }), el("p", { class: "range-text", text: "판정할 수 있는 항목이 없어요. 아래 '점수에서 뺀 것'을 봐 주세요." })]);
+    } else {
+      left = el("div", {}, [el("div", { class: "total-num" }, [document.createTextNode(S.total), el("small", { text: " / 10점" })])]);
+      var range = el("div", { class: "range", role: "img", "aria-label": S.range ? S.range[0] + "점에서 " + S.range[1] + "점 사이, 지금 " + S.total + "점" : S.total + "점" });
+      if (S.range) range.append(el("span", { class: "band", style: "left:" + S.range[0] * 10 + "%;right:" + (100 - S.range[1] * 10) + "%" }));
+      range.append(el("span", { class: "dot", style: "left:" + S.total * 10 + "%" }));
+      left.append(range, el("div", { class: "range-scale" }, [el("span", { text: "0" }), el("span", { text: "5" }), el("span", { text: "10" })]));
+      if (S.range) left.append(el("p", { class: "range-text" }, [el("b", { text: "애매한 " + S.unsure + "건" }), document.createTextNode("에 따라 " + S.range[0] + "~" + S.range[1] + "점이 될 수 있어요.")]));
+    }
+    if (label) left.prepend(el("p", { class: "eyebrow", style: "margin:0 0 8px", text: label }));
+    var cats = el("ul", { class: "cats" }, categories.map(function (c) {
+      var judged = c.score !== null;
+      return el("li", { class: "cat" }, [
+        el("span", { class: "cat-name" }, [document.createTextNode(c.label), el("span", { text: judged ? "비중 " + c.weight : "판정 없음, 점수에서 뺌" })]),
+        el("span", { class: "cat-val" }, judged ? [el("b", { text: c.score }), el("span", { text: c.met + "/" + c.judged })] : [el("span", { text: "—" })]),
+        el("span", { class: "bar" }, [el("i", { style: "width:" + (judged ? c.score * 10 : 0) + "%" })])
+      ]);
+    }));
+    return el("div", { class: "score", "aria-label": label || "점수" }, [left, cats]);
+  }
+  app.append(scoreCard(D.score, D.categories, multi ? "섹션 " + SECTIONS.length + "개 전체" : null));
+
+  function section(id, cls, title, count, hint, body) {
+    return el("section", { id: id, class: cls }, [
+      el("div", { class: "sec-head" }, [el("h2", {}, [document.createTextNode(title + " "), el("span", { class: "count", text: count + "건" })]), el("p", { text: hint })]),
+      body
+    ]);
+  }
+  function list(items, render, emptyText) {
+    if (!items.length) return el("p", { class: "empty", text: emptyText });
+    return el("ul", { class: "items" }, items.map(function (i) { return el("li", { class: "item" }, render(i)); }));
+  }
+  function title(i, extra) {
+    return el("div", { class: "item-title" }, [
+      i.unsure ? tag("애매", "unsure-tag") : null,
+      i.not_in_proposal ? tag("기획서 미반영", "plain") : null,
+      document.createTextNode(i.title),
+      extra || null
+    ]);
+  }
+  function evidence(i) { return i.group ? link("근거: " + i.group, i.evidence_url) : null; }
+  function refbox(name, items, render) {
+    return el("div", { class: "refbox" }, [
+      el("h3", {}, [document.createTextNode(name), el("span", { text: String(items.length) })]),
+      items.length ? el("ul", {}, items.map(function (i) { return el("li", {}, render(i)); })) : el("p", { class: "empty", text: "없어요." })
+    ]);
+  }
+
+  // 섹션 하나의 결과. 여러 섹션이면 id 앞에 섹션 번호를 붙인다
+  function renderSection(sec, n) {
+    var p = multi ? "s" + (n + 1) + "-" : "";
+    var panel = el("div", { class: "panel" });
+    if (multi) {
+      panel.append(el("div", { class: "panel-head" }, [
+        el("span", { class: "eyebrow", text: "섹션 " + (n + 1) + " / " + SECTIONS.length }),
+        el("h2", { text: sec.title }),
+        el("p", {}, [document.createTextNode([sec.scope, frames(sec)].filter(Boolean).join(", ")), sec.figma_url ? document.createTextNode(" · ") : null, sec.figma_url ? link("Figma에서 열기", sec.figma_url) : null])
+      ]), scoreCard(sec.score, sec.categories, "이 섹션"));
+    }
+
+    var toc = [
+      ["conflict", "위키와 다르게 만든 것", sec.conflict.length, "--conflict"],
+      ["missing", "빠진 것", sec.missing.length, "--missing"],
+      ["unsure", "한 번 더 봐 주세요", sec.unsure.length, "--unsure"],
+      ["extra", "시안에만 있는 것", sec.extras.length, "--extra"],
+      ["ok", "위키대로 만든 것", sec.met_total, "--ok"],
+      ["ref", "점수에서 뺀 것", excludedCount(sec), "--muted"]
+    ];
+    panel.append(el("ul", { class: "toc", "aria-label": "바로 가기" }, toc.map(function (t) {
+      return el("li", {}, [el("a", { href: "#" + p + t[0], style: "--c:var(" + t[3] + ")" }, [document.createTextNode(t[1] + " "), el("b", { text: String(t[2]) })])]);
+    })));
+
+    panel.append(section(p + "conflict", "conflict", "위키와 다르게 만든 것", sec.conflict.length, "디자인 리뷰에서 어느 쪽으로 맞출지 정해 주세요.",
+      list(sec.conflict, function (i) {
+        return [title(i),
+          el("dl", { class: "diff" }, [
+            el("div", {}, [el("dt", { text: "위키" }), el("dd", { text: i.wiki_value })]),
+            el("div", { class: "figma" }, [el("dt", { text: "FIGMA" }), el("dd", { text: i.figma_value })])
+          ]),
+          el("div", { class: "links" }, [evidence(i), link("Figma에서 보기", i.node_url)])];
+      }, "없어요.")));
+
+    panel.append(section(p + "missing", "missing", "빠진 것", sec.missing.length, "위키에 있는데 시안에서 찾지 못했어요.",
+      list(sec.missing, function (i) {
+        var searched = el("span", {}, [el("span", { class: "muted", text: "찾아본 화면 " })]);
+        i.searched.forEach(function (s, k) {
+          if (k) searched.append(document.createTextNode(", "));
+          searched.append(link(s.name, s.url));
+        });
+        return [title(i), el("div", { class: "links" }, [evidence(i), searched])];
+      }, "없어요.")));
+
+    panel.append(section(p + "unsure", "unsure", "한 번 더 봐 주세요", sec.unsure.length, "판정이 확실하지 않아요. 점수 범위가 이 항목들 때문에 생겨요.",
+      list(sec.unsure, function (i) {
+        return [
+          el("div", { class: "item-title" }, [document.createTextNode(i.title + " "), el("span", { class: "muted", text: "· 지금 판정: " + i.verdict })]),
+          el("p", { class: "why", text: i.unsure }),
+          el("div", { class: "links" }, [evidence(i), i.node_url ? link("Figma에서 보기", i.node_url) : null])
+        ];
+      }, "없어요.")));
+
+    panel.append(section(p + "extra", "extra", "시안에만 있는 것", sec.extras.length, "위키에 넣으려면 디자인 리뷰 회의록이나 채팅으로 올려 주세요.",
+      list(sec.extras, function (i) {
+        return [el("div", { class: "item-title", text: i.title }), el("div", { class: "links" }, [link("Figma에서 보기", i.node_url)])];
+      }, "없어요.")));
+
+    var groups = sec.groups.length ? el("div", { class: "groups" }, sec.groups.map(function (g) {
+      var all = g.met === g.judged;
+      return el("div", { class: "group" }, [
+        el("div", { class: "group-head" }, [
+          el("h3", {}, [link(g.title, g.url)]),
+          all ? tag("모두 맞음 " + g.met + "/" + g.judged, "") : el("span", { class: "muted", style: "font-size:12px;font-weight:600", text: "일부 맞음 " + g.met + "/" + g.judged })
+        ]),
+        el("ul", {}, g.items.map(function (i) {
+          return el("li", {}, [el("span", { text: i.title }), link("Figma", i.node_url)]);
+        }))
+      ]);
+    })) : el("p", { class: "empty", text: "없어요." });
+    panel.append(section(p + "ok", "ok", "위키대로 만든 것", sec.met_total, "링크를 눌러 확인할 수 있어요.", groups));
+
+    // 점수에서 뺀 것 (참고)
+    var refs = el("div", { class: "refs" });
+    var flows = sec.unverifiable.filter(function (i) { return i.flow_start; });
+    if (flows.length) {
+      var hint = el("div", { class: "flow-hint" }, [el("b", { text: "흐름을 그려 주면 점수에 들어가요" })]);
+      flows.forEach(function (i) {
+        hint.append(el("span", {}, [document.createTextNode("“" + i.title + "”은 화살표나 주석이 없어 확인하지 못했어요. 출발 화면: "), link(i.flow_start.name, i.flow_start.url)]));
+      });
+      refs.append(hint);
+    }
+    refs.append(
+      refbox("시안으로는 알 수 없는 것", sec.unverifiable, function (i) { return [document.createTextNode(i.title + " "), el("span", { text: "(" + i.reason + ")" })]; }),
+      refbox("아직 정하지 않은 것", sec.tbd, function (i) { return [link(i.title, i.evidence_url)]; }),
+      refbox("이번에 고른 화면 밖", sec.out_of_scope, function (i) { return [document.createTextNode(i.title)]; })
+    );
+    panel.append(section(p + "ref", "ref", "점수에서 뺀 것 (참고)", excludedCount(sec), "점수에 들어가지 않아요.", refs));
+    return panel;
+  }
+
+  var panels = SECTIONS.map(renderSection);
+  if (!multi) {
+    app.append(panels[0]);
+  } else {
+    // 섹션 고르기. 주소의 #s2-missing 같은 앵커로 들어오면 그 섹션을 연다
+    var tabs = SECTIONS.map(function (sec, n) {
+      var S = sec.score;
+      return el("button", { type: "button", class: "tab", role: "tab", id: "tab-" + (n + 1), "aria-controls": "panel-" + (n + 1) }, [
+        el("span", { class: "tab-title", text: sec.title }),
+        el("span", { class: "tab-score" }, S.total === null ? [el("small", { text: "점수 없음" })] : [document.createTextNode(S.total), el("small", { text: S.range ? " / 10 (" + S.range[0] + "~" + S.range[1] + ")" : " / 10" })]),
+        el("span", { class: "tab-counts" }, [
+          el("span", { class: "c-conflict" }, [document.createTextNode("다르게 "), el("b", { text: String(sec.conflict.length) })]),
+          el("span", { class: "c-missing" }, [document.createTextNode("빠짐 "), el("b", { text: String(sec.missing.length) })]),
+          el("span", {}, [document.createTextNode("맞음 "), el("b", { text: String(sec.met_total) })])
+        ])
+      ]);
+    });
+    panels.forEach(function (panel, n) { panel.id = "panel-" + (n + 1); panel.setAttribute("role", "tabpanel"); panel.setAttribute("aria-labelledby", "tab-" + (n + 1)); });
+    function select(n, focus) {
+      tabs.forEach(function (t, k) { t.setAttribute("aria-selected", String(k === n)); t.tabIndex = k === n ? 0 : -1; });
+      panels.forEach(function (panel, k) { panel.hidden = k !== n; });
+      if (focus) tabs[n].focus();
+    }
+    tabs.forEach(function (t, n) {
+      t.addEventListener("click", function () { select(n); history.replaceState(null, "", "#s" + (n + 1)); });
+      t.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (d) { e.preventDefault(); select((n + d + tabs.length) % tabs.length, true); }
+      });
+    });
+    app.append(el("section", {}, [
+      el("div", { class: "sec-head", style: "--c:var(--accent)" }, [el("h2", { text: "섹션별 결과" }), el("p", { text: "섹션을 누르면 아래에 그 섹션의 결과가 나와요." })]),
+      el("ul", { class: "tabs", role: "tablist", "aria-label": "섹션" }, tabs.map(function (t) { return el("li", { role: "presentation" }, [t]); }))
+    ]));
+    panels.forEach(function (panel) { app.append(panel); });
+    function fromHash() {
+      var m = /^#s(\d+)/.exec(location.hash), n = m ? Number(m[1]) - 1 : 0;
+      select(n >= 0 && n < panels.length ? n : 0);
+    }
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
+  app.append(el("footer", {}, [
+    el("p", { text: "점수는 참고용이에요. 위키와 시안은 그대로 두었어요." }),
+    el("p", { text: "위키와 다르게 만든 것은 디자인 리뷰에서 정하고, 시안에만 있는 것을 위키에 넣으려면 디자인 리뷰 회의록이나 채팅으로 올려 주세요." })
+  ]));
+})();
+</script>
+</body>
+</html>
