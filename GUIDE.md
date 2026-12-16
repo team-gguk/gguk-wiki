@@ -56,7 +56,7 @@ claude plugin install figma@claude-plugins-official --scope user
 ```
 
 - Claude Code 세션에서 `/mcp`를 열고 `plugin:figma:figma`를 골라 Figma 계정으로 인증한다. 대조할 Figma 파일을 볼 수 있는 계정이어야 한다.
-- Figma 유료 플랜의 Full 또는 Dev 시트가 필요하다. View·Collab 시트는 MCP 호출 횟수가 적어 대조가 중간에 멈춘다.
+- Professional 이상 플랜의 Full 또는 Dev 시트가 필요하다. Professional은 하루 200회, 분당 10회까지 부를 수 있다. View·Collab 시트와 Starter 플랜은 한 달 20회라 대조가 중간에 멈춘다([Figma MCP 호출 한도](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)).
 - 인증하지 않고 부르면 스킬이 이 절을 안내하고 멈춘다.
 
 ## 사용법
