@@ -17,13 +17,16 @@
 | 목록 정렬 기준 | | `PinSortOption` | `MapMarkerSortOption` | `PinSort` |
 | 방 선택 시트 | | | `RoomPickerSheet` | `SavePostSheet` |
 | 3단 바텀시트 | | | `BottomSheetLevel` | `MHBottomSheetDetent` |
+| 소셜 로그인 수단 연결 | | `IdentityService` | | `LinkIdentityUseCase` |
 | 알림함 | | `notifications` | `NotificationGraph` | `NotificationTabView` |
 | 외부 공유 수신 | | | `ShareReceiverActivity` | `ShareViewController` |
 | 원문 링크 | | `originalUrl` | `sourceUrl` | `sourceURL` |
 | 장소 | 핀 | `pins` | `Place` | `Pin` |
 | 장소분류 라벨 | | `LabelGroup` | `PlaceLabel` | `PinCategory` |
 | 저장 탭 | 방 리스트 탭 | | `RoomGraph` | `ArchiveTabView` |
+| 지도 핀 묶음 | 클러스터 | | `RoomMapClusterPin` | `clusterMarker` |
 | 카드 열람 확인 | Consumed | | `SwipeForward` | `swipeForward` |
 | 카테고리 필터 | | `PinCategoryOption` | `PlaceCategoryFilter` | `PlaceCategoryFilter` |
 | 커스텀 핀 마커 | | | `RoomMapPin` | `MapMarker` |
 | 홈 정렬 기준 | | `SortOption` | `DeckSort` | `PinFilter` |
+| 홈 카드 자동 전환 | | | `ResolveNextDeckUseCase` | `nextProbeTarget` |
