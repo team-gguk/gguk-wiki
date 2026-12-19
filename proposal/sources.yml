@@ -1,0 +1,228 @@
+# 기획서(proposal/project-proposal.md) 항목과 근거의 대응표. procedures/proposal.md의 「대응표」를 따른다.
+version: 1.0.0
+items:
+  "*":
+    - raw/baseline/2026-09-04-MVP-기획서.md
+    - wiki/decisions/2026-09-04-장소-추가는-외부-공유로만.md
+    - wiki/decisions/2026-09-04-다크-모드-미지원.md
+    - wiki/decisions/2026-09-04-방-나가기와-방장-위임.md
+    - wiki/decisions/2026-09-04-방마다-대표-색상과-캐릭터.md
+    - wiki/decisions/2026-09-04-홈-카드-탐색은-개인별.md
+    - wiki/decisions/2026-09-04-저장할-방은-복수-선택.md
+    - wiki/decisions/2026-12-18-방과-장소-바텀시트-단계.md
+    - wiki/decisions/2026-09-04-장소-더-보기-미지원.md
+    - wiki/decisions/2026-09-04-장소-가리기-미지원.md
+    - wiki/decisions/2026-09-04-저장-가능한-장소-범위.md
+    - wiki/decisions/2026-09-04-카테고리-필터-3종-고정.md
+    - wiki/decisions/2026-09-04-외부-장소보기와-원문보기.md
+    - wiki/decisions/2026-09-04-방-썸네일.md
+    - wiki/decisions/2026-12-14-닉네임과-방-이름-입력-규칙.md
+    - wiki/decisions/2026-12-01-로그인-없이-개인방-이용.md
+    - wiki/decisions/2026-12-08-비회원-세션-만료는-10년.md
+    - wiki/decisions/2026-09-04-장소-구성-요소.md
+    - wiki/decisions/2026-12-19-비회원-기록-이전과-계정-전환.md
+    - wiki/decisions/2026-12-18-위치-권한-요청과-거절.md
+    - wiki/decisions/2026-09-04-개인방.md
+    - wiki/decisions/2026-09-04-방-편집은-방장만.md
+    - wiki/decisions/2026-12-14-장소와-코멘트-삭제-권한.md
+    - wiki/decisions/2026-09-04-같은-방-중복-저장-금지.md
+    - wiki/decisions/2026-09-04-장소-상세를-열면-경과일-초기화.md
+    - wiki/decisions/2026-09-04-카드-열람-확인과-덱-소진.md
+    - wiki/decisions/2026-12-14-장소-목록-정렬-기준.md
+    - wiki/decisions/2026-12-19-지도-정렬과-홈-카드-선정.md
+    - wiki/decisions/2026-12-14-개인방과-공동방-코멘트.md
+    - wiki/decisions/2026-12-15-알림함-영구-보관.md
+    - wiki/decisions/2026-09-04-카드-덱-구성.md
+    - wiki/decisions/2026-09-04-카드-스와이프-조작.md
+    - wiki/decisions/2026-12-18-공유할-방의-선택과-중복-저장.md
+    - wiki/decisions/2026-09-04-저장된-방-전환.md
+    - wiki/decisions/2026-12-18-홈에서-직접-방-바꾸기.md
+    - wiki/decisions/2026-09-04-방-멤버-아바타.md
+    - wiki/decisions/2026-09-04-마커-색상.md
+    - wiki/decisions/2026-12-18-지도에서-장소를-묶는-기준.md
+    - wiki/decisions/2026-09-04-방-뱃지와-캐릭터.md
+    - wiki/decisions/2026-09-04-방-전환-툴팁.md
+    - wiki/decisions/2026-12-18-홈의-방별-카드-순서와-전환-예고.md
+    - wiki/decisions/2026-09-04-공동방-생성-유도.md
+    - wiki/decisions/2026-12-18-코멘트와-알림의-시간-표시.md
+    - wiki/decisions/2026-12-08-비회원-세션은-둘러보기에서-만듦.md
+    - wiki/decisions/2026-12-01-공동방-만들기-로그인-안내.md
+    - wiki/decisions/2026-12-11-초대-로그인에도-프로필-필수.md
+    - wiki/decisions/2026-12-18-이전-공동방-표시와-로그인.md
+  SYS-012:
+    - wiki/decisions/2026-11-17-소셜-로그인-제공자.md
+    - wiki/decisions/2026-11-24-로그인-먼저-받기.md
+    - wiki/decisions/2026-12-01-로그인-없이-개인방-이용.md
+    - wiki/decisions/2026-12-08-비회원-세션은-둘러보기에서-만듦.md
+    - wiki/decisions/2026-12-15-둘러보기-세션-발급-실패.md
+    - wiki/decisions/2026-12-08-비회원-세션-만료는-10년.md
+    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+  SYS-013:
+    - wiki/decisions/2026-11-24-비회원-데이터를-로그인-계정으로-이전.md
+    - wiki/decisions/2026-12-08-비회원-데이터를-기존-계정으로-합침.md
+    - wiki/decisions/2026-12-11-기존-사용자의-공동방-데이터도-이전.md
+    - wiki/decisions/2026-12-19-비회원-기록-이전과-계정-전환.md
+    - wiki/decisions/2026-12-18-이전-공동방-표시와-로그인.md
+  SYS-014:
+    - wiki/decisions/2026-12-14-마지막-로그인-수단-보호.md
+    - wiki/decisions/2026-12-18-로그인-수단-연결과-회원-계정-병합.md
+    - wiki/decisions/2026-12-19-회원-계정-병합-조건과-프로필.md
+  SYS-015:
+    - wiki/decisions/2026-12-14-회원-탈퇴와-공동방-기록.md
+    - wiki/decisions/2026-12-14-마지막-로그인-수단-보호.md
+  SYS-016:
+    - wiki/decisions/2026-12-08-업데이트-안-한-기존-사용자-안내와-초기화.md
+    - wiki/decisions/2026-12-18-이전-공동방-표시와-로그인.md
+    - wiki/decisions/2026-12-18-공유할-방의-선택과-중복-저장.md
+    - wiki/decisions/2026-12-18-홈에서-직접-방-바꾸기.md
+  SYS-017:
+    - wiki/decisions/2026-12-01-공동방-만들기-로그인-안내.md
+    - wiki/decisions/2026-12-19-공동방-로그인은-방-정보-입력-전에-요청.md
+    - wiki/open-questions/notes/2026-12-19-공동방-로그인-요청-시점-확정.md
+  SYS-011:
+    - wiki/decisions/2026-12-14-닉네임과-방-이름-입력-규칙.md
+    - wiki/decisions/2026-12-11-초대-로그인에도-프로필-필수.md
+    - wiki/decisions/2026-09-04-개인방.md
+  SCR-001:
+    - wiki/decisions/2026-12-03-스플래시-다음-화면은-로그인.md
+    - wiki/decisions/2026-12-08-비회원-세션은-둘러보기에서-만듦.md
+  SCR-002:
+    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+    - wiki/decisions/2026-12-14-첫-방-초대-링크-복사와-닫기.md
+    - wiki/decisions/2026-12-14-공동방-생성-후-복귀와-취소.md
+    - wiki/decisions/2026-09-04-홈-빈-상태.md
+    - wiki/decisions/2026-12-11-초대-로그인에도-프로필-필수.md
+  SYS-018:
+    - wiki/decisions/2026-12-18-위치-권한-요청과-거절.md
+    - wiki/decisions/2026-09-04-지도-초기화와-기본-위치.md
+    - wiki/decisions/2026-09-04-거부된-권한은-OS-설정으로.md
+    - wiki/decisions/2026-12-18-마이페이지-설정과-권한-변경.md
+  SYS-001:
+    - wiki/decisions/2026-12-14-닉네임과-방-이름-입력-규칙.md
+    - wiki/decisions/2026-12-14-공동방-생성-후-복귀와-취소.md
+    - wiki/decisions/2026-09-04-방-편집은-방장만.md
+    - wiki/decisions/2026-12-19-공동방-로그인은-방-정보-입력-전에-요청.md
+  SYS-009:
+    - wiki/decisions/2026-09-04-공동방-생성-유도.md
+    - wiki/decisions/2026-09-04-홈-빈-상태.md
+  SYS-007:
+    - wiki/decisions/2026-09-04-방-나가기와-방장-위임.md
+    - wiki/decisions/2026-09-04-개인방.md
+  SCR-004:
+    - wiki/decisions/2026-12-14-공동방-생성-후-복귀와-취소.md
+    - wiki/decisions/2026-12-18-방과-장소-바텀시트-단계.md
+    - wiki/decisions/2026-09-04-화면별-지도-표시-범위.md
+    - wiki/decisions/2026-09-04-방-썸네일.md
+    - wiki/decisions/2026-09-04-방-멤버-아바타.md
+    - wiki/decisions/2026-09-04-개인방.md
+    - wiki/decisions/2026-12-18-이전-공동방-표시와-로그인.md
+    - wiki/decisions/2026-12-01-공동방-만들기-로그인-안내.md
+  SCR-005:
+    - wiki/decisions/2026-09-04-방-상세-탐색.md
+    - wiki/decisions/2026-12-18-방과-장소-바텀시트-단계.md
+    - wiki/decisions/2026-12-14-장소-목록-정렬-기준.md
+    - wiki/decisions/2026-09-04-카테고리-필터-3종-고정.md
+    - wiki/decisions/2026-09-04-방-멤버-아바타.md
+    - wiki/decisions/2026-09-04-개인방.md
+    - wiki/decisions/2026-09-04-방-편집은-방장만.md
+    - wiki/decisions/2026-09-04-다른-방에-공유.md
+  SYS-006:
+    - wiki/decisions/2026-09-04-방-상세-초대-링크-공유.md
+    - wiki/decisions/2026-12-14-첫-방-초대-링크-복사와-닫기.md
+    - wiki/decisions/2026-09-04-방-썸네일.md
+  SYS-010:
+    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+    - wiki/decisions/2026-12-11-초대-로그인에도-프로필-필수.md
+    - wiki/decisions/2026-12-08-비회원-세션-만료는-10년.md
+    - wiki/decisions/2026-09-04-알림-유형-6종과-이동.md
+  SYS-002:
+    - wiki/decisions/2026-09-04-장소-추가는-외부-공유로만.md
+    - wiki/decisions/2026-09-04-공유-텍스트의-URL-추출.md
+    - wiki/decisions/2026-09-04-외부-공유-방별-저장과-실패-알림.md
+    - wiki/decisions/2026-12-18-공유할-방의-선택과-중복-저장.md
+    - wiki/decisions/2026-09-04-저장-가능한-장소-범위.md
+    - wiki/decisions/2026-09-04-같은-방-중복-저장-금지.md
+    - wiki/decisions/2026-09-04-저장할-방은-복수-선택.md
+  SYS-004:
+    - wiki/decisions/2026-09-04-지도-초기화와-기본-위치.md
+    - wiki/decisions/2026-09-04-마커-색상.md
+    - wiki/decisions/2026-12-18-지도에서-장소를-묶는-기준.md
+    - wiki/decisions/2026-09-04-화면별-지도-표시-범위.md
+    - wiki/decisions/2026-09-04-카테고리-필터-3종-고정.md
+    - wiki/decisions/2026-12-19-지도-정렬과-홈-카드-선정.md
+    - wiki/decisions/2026-12-14-장소-목록-정렬-기준.md
+    - wiki/decisions/2026-12-18-위치-권한-요청과-거절.md
+  SCR-006:
+    - wiki/decisions/2026-09-04-장소-상세-구성.md
+    - wiki/decisions/2026-09-04-장소-구성-요소.md
+    - wiki/decisions/2026-09-04-저장된-방-전환.md
+    - wiki/decisions/2026-12-18-장소-상세를-닫을-때-돌아갈-화면.md
+    - wiki/decisions/2026-09-04-장소-상세를-열면-경과일-초기화.md
+    - wiki/decisions/2026-09-04-마커-색상.md
+    - wiki/decisions/2026-12-18-방과-장소-바텀시트-단계.md
+    - wiki/decisions/2026-09-04-방-멤버-아바타.md
+  SYS-008:
+    - wiki/decisions/2026-09-04-외부-장소보기와-원문보기.md
+  SYS-003:
+    - wiki/decisions/2026-09-04-저장할-방은-복수-선택.md
+    - wiki/decisions/2026-09-04-다른-방에-공유.md
+    - wiki/decisions/2026-12-18-공유할-방의-선택과-중복-저장.md
+    - wiki/decisions/2026-09-04-홈-카드-다른-방-저장.md
+    - wiki/decisions/2026-09-04-같은-방-중복-저장-금지.md
+    - wiki/decisions/2026-12-14-공동방-생성-후-복귀와-취소.md
+  SYS-019:
+    - wiki/decisions/2026-09-04-방에서-장소-삭제.md
+    - wiki/decisions/2026-12-14-장소와-코멘트-삭제-권한.md
+  SCR-003:
+    - wiki/decisions/2026-09-04-카드-덱-구성.md
+    - wiki/decisions/2026-09-04-카드-스와이프-조작.md
+    - wiki/decisions/2026-09-04-카드-열람-확인과-덱-소진.md
+    - wiki/decisions/2026-09-04-홈-덱-방-순서.md
+    - wiki/decisions/2026-09-04-홈-시작-방.md
+    - wiki/decisions/2026-09-04-홈-카드-구성.md
+    - wiki/decisions/2026-09-04-홈-사용-가이드.md
+    - wiki/decisions/2026-09-04-홈-빈-상태.md
+    - wiki/decisions/2026-12-18-홈의-방별-카드-순서와-전환-예고.md
+    - wiki/decisions/2026-12-19-지도-정렬과-홈-카드-선정.md
+    - wiki/decisions/2026-09-04-방-뱃지와-캐릭터.md
+    - wiki/decisions/2026-09-04-방-전환-툴팁.md
+    - wiki/decisions/2026-09-04-홈-카드-탐색은-개인별.md
+    - wiki/decisions/2026-09-04-홈-카드-다른-방-저장.md
+    - wiki/decisions/2026-12-18-위치-권한-요청과-거절.md
+    - wiki/decisions/2026-09-04-장소-상세를-열면-경과일-초기화.md
+    - wiki/decisions/2026-09-04-장소-가리기-미지원.md
+    - wiki/decisions/2026-09-04-장소-더-보기-미지원.md
+  SYS-020:
+    - wiki/decisions/2026-12-18-홈에서-직접-방-바꾸기.md
+    - wiki/decisions/2026-09-04-방-뱃지와-캐릭터.md
+    - wiki/decisions/2026-09-04-방-전환-툴팁.md
+    - wiki/decisions/2026-12-14-공동방-생성-후-복귀와-취소.md
+    - wiki/decisions/2026-09-04-저장할-방은-복수-선택.md
+  SYS-021:
+    - wiki/decisions/2026-12-14-개인방과-공동방-코멘트.md
+    - wiki/decisions/2026-12-18-코멘트-입력과-말줄임.md
+    - wiki/decisions/2026-12-18-코멘트-삭제-확인.md
+    - wiki/decisions/2026-12-18-코멘트와-알림의-시간-표시.md
+    - wiki/decisions/2026-12-14-장소와-코멘트-삭제-권한.md
+  SCR-007:
+    - wiki/decisions/2026-09-04-알림-유형-6종과-이동.md
+    - wiki/decisions/2026-12-15-알림함-영구-보관.md
+    - wiki/decisions/2026-12-18-코멘트와-알림의-시간-표시.md
+    - wiki/decisions/2026-09-04-저장-오류-안내-화면.md
+    - wiki/decisions/2026-09-04-같은-방-중복-저장-금지.md
+    - wiki/decisions/2026-09-04-외부-공유-방별-저장과-실패-알림.md
+    - wiki/decisions/2026-09-04-공유-텍스트의-URL-추출.md
+  SYS-022:
+    - wiki/decisions/2026-09-04-근처-장소-알림-묶음.md
+    - wiki/decisions/2026-12-19-근처-장소와-코멘트-알림-발송.md
+  SCR-008:
+    - wiki/decisions/2026-12-18-마이페이지-설정과-권한-변경.md
+    - wiki/decisions/2026-09-04-거부된-권한은-OS-설정으로.md
+    - wiki/decisions/2026-09-04-약관-처리-항목.md
+    - wiki/decisions/2026-09-04-다크-모드-미지원.md
+    - wiki/decisions/2026-12-11-비회원에게는-로그아웃을-제공하지-않음.md
+    - wiki/decisions/2026-12-14-마지막-로그인-수단-보호.md
+    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+  SYS-005:
+    - wiki/decisions/2026-09-04-바텀-네비게이션.md
+    - wiki/decisions/2026-12-18-방과-장소-바텀시트-단계.md
