@@ -4,32 +4,29 @@
 
 홈 카드 덱 구성, 정렬, 라벨
 
-## 결정 (25)
+## 결정 (22)
 
 | 결정 | 종류 | 결정일 | 플랫폼 |
 | --- | --- | --- | --- |
+| [지도는 정렬해도 장소 수를 유지하고 홈은 정렬별로 최대 10장을 고른 뒤 라벨을 붙인다](../decisions/2026-12-19-지도-정렬과-홈-카드-선정.md) | 기획 | 2026-12-19 | server, android, ios, design |
+| [현재 위치와 거리순은 권한을 다시 요청할 수 있을 때만 묻는다](../decisions/2026-12-18-위치-권한-요청과-거절.md) | 기획 | 2026-12-18 | android, ios, design |
+| [홈에서 연 장소 상세는 방을 바꿔도 보던 홈 카드로 돌아간다](../decisions/2026-12-18-장소-상세를-닫을-때-돌아갈-화면.md) | 기획 | 2026-12-18 | android, ios, design |
+| [홈에서 직접 고른 방은 남은 정렬부터 보고, 로그인이 필요하면 로그인 화면을 연다](../decisions/2026-12-18-홈에서-직접-방-바꾸기.md) | 기획 | 2026-12-18 | android, ios, design |
+| [홈에서는 한 방의 꾹 Pick·최신순·가까운순을 모두 본 뒤 다음 방으로 간다](../decisions/2026-12-18-홈의-방별-카드-순서와-전환-예고.md) | 기획 | 2026-12-18 | server, android, ios, design |
 | [저장 탭에서 만든 방은 목록에 바로 표시하고 작성 중에만 취소를 확인한다](../decisions/2026-12-14-공동방-생성-후-복귀와-취소.md) | 기획 | 2026-12-14 | android, ios, design |
-| [가까운순 전환 때 위치 권한 처리](../decisions/2026-09-04-가까운순-위치-권한-거부.md) | 기획 | 2026-09-04 | android, ios, design |
-| [덱 소진 예고 툴팁](../decisions/2026-09-04-덱-소진-예고-툴팁.md) | 기획 | 2026-09-04 | android, ios, design |
 | [홈 방 뱃지와 캐릭터](../decisions/2026-09-04-방-뱃지와-캐릭터.md) | 기획 | 2026-09-04 | android, ios, design |
 | [방 전환 툴팁](../decisions/2026-09-04-방-전환-툴팁.md) | 기획 | 2026-09-04 | android, ios, design |
 | [방마다 대표 색상과 캐릭터로 일관되게 표현한다](../decisions/2026-09-04-방마다-대표-색상과-캐릭터.md) | 기획 | 2026-09-04 | android, ios, design |
-| [권한은 필요한 맥락에서만 요청한다](../decisions/2026-09-04-상황별-권한-요청.md) | 기획 | 2026-09-04 | android, ios, design |
 | [홈 카드 장소 가리기 미지원](../decisions/2026-09-04-장소-가리기-미지원.md) | 기획 | 2026-09-04 | server, android, ios, design |
 | [홈 장소 더 보기(덱 새로고침) 미지원](../decisions/2026-09-04-장소-더-보기-미지원.md) | 기획 | 2026-09-04 | server, android, ios, design |
-| [장소 상세 나가기 목적지](../decisions/2026-09-04-장소-상세-나가기-목적지.md) | 기획 | 2026-09-04 | android, ios, design |
 | [장소 상세를 열면 경과일 초기화](../decisions/2026-09-04-장소-상세를-열면-경과일-초기화.md) | 기획 | 2026-09-04 | server, android, ios |
-| [장소분류 라벨](../decisions/2026-09-04-장소분류-라벨.md) | 기획 | 2026-09-04 | server, android, ios, design |
 | [홈 카드 덱 구성](../decisions/2026-09-04-카드-덱-구성.md) | 기획 | 2026-09-04 | server, android, ios, design |
 | [카드 스와이프와 카드 클릭 조작](../decisions/2026-09-04-카드-스와이프-조작.md) | 기획 | 2026-09-04 | android, ios, design |
 | [카드 열람 확인과 덱 소진 판정](../decisions/2026-09-04-카드-열람-확인과-덱-소진.md) | 기획 | 2026-09-04 | android, ios, design |
 | [홈 덱의 방 순서](../decisions/2026-09-04-홈-덱-방-순서.md) | 기획 | 2026-09-04 | android, ios, design |
-| [홈 덱 순회 순서와 자동 방·정렬 전환](../decisions/2026-09-04-홈-덱-순회-순서.md) | 기획 | 2026-09-04 | android, ios, design |
 | [홈 빈 상태](../decisions/2026-09-04-홈-빈-상태.md) | 기획 | 2026-09-04 | android, ios, design |
 | [홈 사용 가이드](../decisions/2026-09-04-홈-사용-가이드.md) | 기획 | 2026-09-04 | android, ios, design |
-| [홈 수동 방 변경](../decisions/2026-09-04-홈-수동-방-변경.md) | 기획 | 2026-09-04 | android, ios, design |
 | [홈 시작 방](../decisions/2026-09-04-홈-시작-방.md) | 기획 | 2026-09-04 | server, android, ios, design |
-| [홈 카드 덱 정렬 기준 3종](../decisions/2026-09-04-홈-정렬-기준-3종.md) | 기획 | 2026-09-04 | server, android, ios, design |
 | [홈 카드 구성](../decisions/2026-09-04-홈-카드-구성.md) | 기획 | 2026-09-04 | android, ios, design |
 | [홈 카드의 다른 방 저장](../decisions/2026-09-04-홈-카드-다른-방-저장.md) | 기획 | 2026-09-04 | server, android, ios, design |
 | [홈 카드 덱 탐색은 다른 멤버에게 영향을 주지 않는다](../decisions/2026-09-04-홈-카드-탐색은-개인별.md) | 기획 | 2026-09-04 | android, ios, design |
