@@ -1,5 +1,5 @@
 # 기획서(proposal/project-proposal.md) 항목과 근거의 대응표. procedures/proposal.md의 「대응표」를 따른다.
-version: 1.0.0
+version: 1.1.0
 items:
   "*":
     - raw/baseline/2026-09-04-MVP-기획서.md
@@ -56,7 +56,8 @@ items:
     - wiki/decisions/2026-12-08-비회원-세션은-둘러보기에서-만듦.md
     - wiki/decisions/2026-12-15-둘러보기-세션-발급-실패.md
     - wiki/decisions/2026-12-08-비회원-세션-만료는-10년.md
-    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+    - wiki/decisions/2026-12-22-온보딩-중에는-초대-정보를-기억한다.md
+    - wiki/decisions/2026-12-22-온보딩-프로필-화면에서-비회원이-로그인한다.md
   SYS-013:
     - wiki/decisions/2026-11-24-비회원-데이터를-로그인-계정으로-이전.md
     - wiki/decisions/2026-12-08-비회원-데이터를-기존-계정으로-합침.md
@@ -77,21 +78,27 @@ items:
     - wiki/decisions/2026-12-18-홈에서-직접-방-바꾸기.md
   SYS-017:
     - wiki/decisions/2026-12-01-공동방-만들기-로그인-안내.md
-    - wiki/decisions/2026-12-19-공동방-로그인은-방-정보-입력-전에-요청.md
+    - wiki/decisions/2026-12-22-공동방-로그인은-A안으로-먼저-배포하고-A-B-테스트로-고른다.md
     - wiki/open-questions/notes/2026-12-19-공동방-로그인-요청-시점-확정.md
+    - wiki/open-questions/meetings/2026-12-22-정기-회의.md
   SYS-011:
     - wiki/decisions/2026-12-14-닉네임과-방-이름-입력-규칙.md
     - wiki/decisions/2026-12-11-초대-로그인에도-프로필-필수.md
     - wiki/decisions/2026-09-04-개인방.md
+    - wiki/decisions/2026-12-22-온보딩-프로필-화면에서-비회원이-로그인한다.md
+    - wiki/decisions/2026-12-22-앱을-다시-켜면-끈-온보딩-단계로-돌아간다.md
+    - wiki/decisions/2026-12-22-온보딩-중에는-초대-정보를-기억한다.md
   SCR-001:
-    - wiki/decisions/2026-12-03-스플래시-다음-화면은-로그인.md
+    - wiki/decisions/2026-12-22-앱을-다시-켜면-끈-온보딩-단계로-돌아간다.md
     - wiki/decisions/2026-12-08-비회원-세션은-둘러보기에서-만듦.md
   SCR-002:
-    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+    - wiki/decisions/2026-12-22-온보딩-중에는-초대-정보를-기억한다.md
     - wiki/decisions/2026-12-14-첫-방-초대-링크-복사와-닫기.md
     - wiki/decisions/2026-12-14-공동방-생성-후-복귀와-취소.md
     - wiki/decisions/2026-09-04-홈-빈-상태.md
     - wiki/decisions/2026-12-11-초대-로그인에도-프로필-필수.md
+    - wiki/decisions/2026-12-22-앱을-다시-켜면-끈-온보딩-단계로-돌아간다.md
+    - wiki/decisions/2026-12-22-온보딩-프로필-화면에서-비회원이-로그인한다.md
   SYS-018:
     - wiki/decisions/2026-12-18-위치-권한-요청과-거절.md
     - wiki/decisions/2026-09-04-지도-초기화와-기본-위치.md
@@ -101,7 +108,7 @@ items:
     - wiki/decisions/2026-12-14-닉네임과-방-이름-입력-규칙.md
     - wiki/decisions/2026-12-14-공동방-생성-후-복귀와-취소.md
     - wiki/decisions/2026-09-04-방-편집은-방장만.md
-    - wiki/decisions/2026-12-19-공동방-로그인은-방-정보-입력-전에-요청.md
+    - wiki/decisions/2026-12-22-공동방-로그인은-A안으로-먼저-배포하고-A-B-테스트로-고른다.md
   SYS-009:
     - wiki/decisions/2026-09-04-공동방-생성-유도.md
     - wiki/decisions/2026-09-04-홈-빈-상태.md
@@ -131,10 +138,12 @@ items:
     - wiki/decisions/2026-12-14-첫-방-초대-링크-복사와-닫기.md
     - wiki/decisions/2026-09-04-방-썸네일.md
   SYS-010:
-    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+    - wiki/decisions/2026-12-22-온보딩-중에는-초대-정보를-기억한다.md
     - wiki/decisions/2026-12-11-초대-로그인에도-프로필-필수.md
     - wiki/decisions/2026-12-08-비회원-세션-만료는-10년.md
     - wiki/decisions/2026-09-04-알림-유형-6종과-이동.md
+    - wiki/decisions/2026-12-22-온보딩-프로필-화면에서-비회원이-로그인한다.md
+    - wiki/decisions/2026-12-22-앱을-다시-켜면-끈-온보딩-단계로-돌아간다.md
   SYS-002:
     - wiki/decisions/2026-09-04-장소-추가는-외부-공유로만.md
     - wiki/decisions/2026-09-04-공유-텍스트의-URL-추출.md
@@ -222,7 +231,7 @@ items:
     - wiki/decisions/2026-09-04-다크-모드-미지원.md
     - wiki/decisions/2026-12-11-비회원에게는-로그아웃을-제공하지-않음.md
     - wiki/decisions/2026-12-14-마지막-로그인-수단-보호.md
-    - wiki/decisions/2026-12-18-둘러보기와-초대-진입의-공유-튜토리얼.md
+    - wiki/decisions/2026-12-22-온보딩-중에는-초대-정보를-기억한다.md
   SYS-005:
     - wiki/decisions/2026-09-04-바텀-네비게이션.md
     - wiki/decisions/2026-12-18-방과-장소-바텀시트-단계.md
