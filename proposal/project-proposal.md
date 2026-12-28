@@ -15,6 +15,7 @@ revisions:
       SCR-001: minor
       SCR-002: minor
       SYS-010: minor
+      "*": patch
 ---
 # GGUK 기획서
 
